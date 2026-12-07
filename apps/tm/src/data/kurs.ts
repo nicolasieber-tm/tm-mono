@@ -23,7 +23,7 @@ export type Lektion = {
   /** Text unter dem Video, Absätze */
   text: string[];
   /** Zusatzblock unter dem Text */
-  extra?: "aufgaben" | "prompt" | "demo" | "rechner" | "umsetzung";
+  extra?: "aufgaben" | "protokoll" | "demo" | "rechner" | "umsetzung";
   /** Hausaufgabe / nächster Schritt am Ende der Lektion */
   aufgabe?: string;
 };
@@ -42,7 +42,7 @@ export const KURS = {
     bullets: [
       "5 kurze Lektionen, zusammen gut eine halbe Stunde",
       "Am Stück schauen oder eine Lektion pro Tag",
-      "Mit Prompt zum Selbermachen und Franken-Rechner",
+      "Mit Quick Win zum Selbermachen und Franken-Rechner",
     ],
   },
   zielgruppe: {
@@ -67,7 +67,7 @@ export const KURS = {
   faqs: [
     { q: "Kostet der Kurs etwas?", a: "Nein. Der Kurs ist kostenlos. Alle Lektionen sind sofort freigeschaltet. Zusätzlich erinnern wir Sie fünf Tage lang per E-Mail an die nächste Lektion, danach kommen noch zwei, drei Nachrichten mit Praxisbeispielen. Abmelden können Sie sich jederzeit mit einem Klick." },
     { q: "Wie viel Zeit brauche ich?", a: "Alle fünf Lektionen zusammen dauern gut eine halbe Stunde, jede einzelne 5 bis 8 Minuten. Sie können alles an einem Abend am Stück schauen oder jeden Tag eine Lektion, ganz wie es Ihnen passt." },
-    { q: "Muss ich technisch versiert sein?", a: "Nein. Der Kurs ist für Inhaber gemacht, nicht für IT-Leute. Für den Quick Win in Lektion 2 reicht ein kostenloses ChatGPT-Konto." },
+    { q: "Muss ich technisch versiert sein?", a: "Nein. Der Kurs ist für Inhaber gemacht, nicht für IT-Leute. Für den Quick Win in Lektion 2 reicht ein Computer mit Mikrofon und ein kostenloses Programm, das Sie in wenigen Minuten installieren." },
     { q: "Ist der Kurs nur für das Handwerk?", a: "Die Beispiele stammen aus Handwerk und Technik. Die Grundideen funktionieren aber in jedem KMU, in dem Mails, Offerten und Administration viel Zeit kosten." },
     { q: "Was passiert mit meinen Angaben?", a: "Wir nutzen Name, E-Mail und Firma nur für den Kurs und die zugehörigen Nachrichten. Wir messen, welche Lektionen Sie öffnen, damit wir den Kurs verbessern und Ihnen passende Hinweise geben können. Kein Verkauf an Dritte, Details in der Datenschutzerklärung." },
   ],
@@ -90,29 +90,31 @@ export const LEKTIONEN: Lektion[] = [
   },
   {
     nr: 2,
-    titel: "Quick Win: Offertentexte in zwei Minuten",
-    satz: "Ein fertiger Prompt zum Kopieren: Aus ein paar Stichworten wird ein sauberer Offertentext. Die einzige Lektion mit Anleitung zum Selbermachen.",
-    dauer: "7 Min.",
+    titel: "Quick Win: Sitzungsprotokoll per Sprachaufnahme",
+    satz: "Teamsitzung aufnehmen, Protokoll fertig: mit Beschlüssen und Pendenzen, auch auf Schweizerdeutsch. Die Lektion zum Selbermachen.",
+    dauer: "6 Min.",
     text: [
-      "Heute machen Sie selbst den ersten Schritt. Mit dem Prompt unten schreibt ChatGPT aus ein paar Stichworten den Begleittext zu einer Offerte: freundlich, klar gegliedert und in Schweizer Rechtschreibung.",
-      "So gehen Sie vor: Prompt kopieren, in ChatGPT einfügen, die Stichworte am Schluss durch ein echtes Projekt ersetzen, absenden. Lesen Sie das Resultat immer durch, bevor es zum Kunden geht. Sie bleiben der Fachmann, die KI ist Ihre Schreibhilfe.",
-      "Wichtig zum Datenschutz: Geben Sie in Gratis-Tools keine Kundennamen, Adressen oder Telefonnummern ein. Schreiben Sie «Kunde A» oder «EFH Bern» und setzen Sie die echten Angaben erst im fertigen Text ein.",
+      "In dieser Lektion machen Sie selbst den ersten Schritt. Ein kostenloses Programm auf Ihrem Computer nimmt Ihre Teamsitzung auf und schreibt daraus ein sauberes Protokoll: mit den Beschlüssen und den Pendenzen, also wer was bis wann erledigt.",
+      "Sie können ganz normal Schweizerdeutsch reden. Das Protokoll kommt in sauberem Hochdeutsch heraus. Lesen Sie es kurz durch, bevor Sie es verschicken.",
+      "Das Programm läuft lokal auf Ihrem Computer. Die Aufnahme wird nicht ins Internet geschickt, die Daten bleiben im Betrieb. Wichtig: Informieren Sie vor der Aufnahme alle Teilnehmenden, dass aufgenommen wird und wofür.",
     ],
-    extra: "prompt",
-    aufgabe: "Probieren Sie den Prompt mit einer echten Offerte von dieser Woche aus. Wie viel Zeit hätten Sie sonst gebraucht?",
+    extra: "protokoll",
+    aufgabe: "Nehmen Sie Ihre nächste Teamsitzung auf und schauen Sie sich das Protokoll an. Wie lange hätten Sie sonst dafür gebraucht?",
   },
   {
     nr: 3,
     titel: "Von ChatGPT zur Automation",
-    satz: "Live-Demo: Wie bei Kohler Elektro aus jeder Projekt-Mail automatisch ein Zeitrapport wird, ohne dass jemand daran denken muss.",
-    dauer: "8 Min.",
+    satz: "Zwei Demos: Wie bei Kohler Elektro aus jeder Projekt-Mail automatisch Arbeitszeit wird, und wie AURON die Baustelle per GPS erkennt, bis zum fertigen Rapport im Büro.",
+    dauer: "7 Min.",
     text: [
-      "ChatGPT hilft, aber Sie müssen immer noch jedes Mal selbst etwas eintippen. Eine Automation geht einen Schritt weiter: Sie läuft im Hintergrund, Tag für Tag, ohne dass jemand daran denken muss.",
-      "Das Beispiel aus dem Video stammt von Kohler Elektro Bern. Ein Teil der Projektarbeit passiert per Mail, die Zeit dafür ging oft verloren. Heute liest eine Automation jede relevante Mail, erkennt die Projektnummer und rapportiert die Zeit direkt beim richtigen Projekt in der bestehenden Zeiterfassung.",
-      "Das Ergebnis: CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat, aus derselben Arbeit.",
+      "Das Protokoll aus Lektion 2 spart Zeit, aber Sie starten die Aufnahme, lesen und verschicken immer noch selbst. Eine Automation geht einen Schritt weiter: Sie läuft im Hintergrund, Tag für Tag, ohne dass jemand daran denken muss.",
+      "Beispiel 1 ist die E-Mail-Rapportierung bei Kohler Elektro Bern. Ein Teil der Projektarbeit passiert per Mail, die Zeit dafür ging oft verloren. Eine Automation liest jede relevante Mail, erkennt die Projektnummer und rapportiert die Zeit direkt beim richtigen Projekt in der bestehenden Zeiterfassung. Ergebnis: CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat, aus derselben Arbeit.",
+      "Beispiel 2 ist AURON, unsere App für die Zeiterfassung auf der Baustelle. Das Handy erkennt per GPS, wann jemand auf der Baustelle ankommt und wieder geht. Der Monteur bestätigt nur noch, und im Büro liegt der fertige Rapport bereit.",
+      "Und es geht noch mehr: Ein Chatbot auf Ihrer Website beantwortet Kundenfragen auch am Abend und am Wochenende. Und statt der Combox nimmt ein Sprachassistent Ihre Anrufe entgegen: Er vereinbart direkt einen Termin, leitet dringende Fälle an die richtige Fachperson weiter oder plant einen Rückruf ein. So geht kein Auftrag mehr verloren, nur weil gerade niemand ans Telefon konnte.",
+      "Welcher Weg passt? Haben Sie schon eine Software, die gut läuft, wird die Automation daran angebunden, wie bei Kohler Elektro. Laufen Rapporte noch über Papier oder Excel, ist eine fertige Lösung wie AURON meist der schnellere Weg.",
     ],
     extra: "demo",
-    aufgabe: "Überlegen Sie: Bei welcher Ihrer drei Aufgaben stehen die nötigen Infos schon irgendwo drin, in einer Mail, einem Formular oder einer Liste?",
+    aufgabe: "Überlegen Sie: Bei welcher Ihrer drei Aufgaben stehen die nötigen Infos schon irgendwo drin, in einer Mail, einem Formular oder einer Liste? Und arbeiten Sie heute mit einer Software, an die man anbinden könnte?",
   },
   {
     nr: 4,
@@ -120,7 +122,7 @@ export const LEKTIONEN: Lektion[] = [
     satz: "Ein einfacher Rechner: Stunden pro Woche mal Stundenansatz mal 46 Arbeitswochen. Die meisten Inhaber sind überrascht.",
     dauer: "5 Min.",
     text: [
-      "Zeit ist im Betrieb schwer zu greifen. Franken nicht. Deshalb rechnen wir heute nach, was Ihre drei Aufgaben aus Lektion 1 pro Jahr kosten.",
+      "Zeit ist im Betrieb schwer zu greifen. Franken nicht. Deshalb rechnen wir in dieser Lektion nach, was Ihre drei Aufgaben aus Lektion 1 pro Jahr kosten.",
       "Die Rechnung ist bewusst einfach: Stunden pro Woche × Stundenansatz × 46 Arbeitswochen. Schätzen Sie ehrlich, eher tief als hoch. Als Stundenansatz nehmen Sie, was Sie einem Kunden für eine Stunde verrechnen würden. Denn das ist die Zeit, die Ihnen im Büro für die Baustelle fehlt.",
     ],
     extra: "rechner",
@@ -132,10 +134,11 @@ export const LEKTIONEN: Lektion[] = [
     satz: "Schnittstellen, Datenschutz nach DSG, Tests, Schulung und Wartung: was es braucht, damit eine Automation im Alltag zuverlässig läuft.",
     dauer: "7 Min.",
     text: [
-      "Ein guter Prompt ist ein Anfang. Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist echte Arbeit. Damit Sie wissen, worauf Sie sich einlassen, hier ehrlich, was dazugehört.",
+      "Ein Werkzeug zum Selbermachen ist ein Anfang. Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist echte Arbeit. Damit Sie wissen, worauf Sie sich einlassen, hier ehrlich, was dazugehört.",
       "Bei Kohler Elektro dauerte es von der Idee bis zum Einsatz rund drei bis vier Wochen. Den grössten Teil davon haben nicht die Mitarbeitenden gemacht, sondern wir.",
     ],
     extra: "umsetzung",
+    aufgabe: "Welcher Weg passt zu Ihrem Betrieb: AURON oder die Anbindung an Ihre bestehende Software? Genau das klären wir im kostenlosen Automations-Check.",
   },
 ];
 
@@ -147,22 +150,10 @@ export const UMSETZUNG = [
   { ic: "server", t: "Wartung", d: "Programme ändern sich, Abläufe auch. Wir überwachen die Automation und passen sie an, damit sie in einem Jahr noch genauso läuft." },
 ];
 
-/** Prompt aus Lektion 2 */
-export const PROMPT_OFFERTE = `Du bist mein Assistent für Offerten in meinem Handwerksbetrieb in der Schweiz.
-Schreibe aus meinen Stichworten einen kurzen, freundlichen Begleittext für eine Offerte. Schweizer Rechtschreibung (ss statt ß), Sie-Form.
-
-Aufbau:
-1. Dank für die Anfrage und kurzer Bezug auf das Projekt
-2. Was wir machen, in 3 bis 5 klaren Punkten
-3. Was nicht inbegriffen ist
-4. Ausführungszeitraum und Gültigkeit der Offerte (30 Tage)
-5. Nächster Schritt für den Kunden
-
-Ton: kompetent, bodenständig, keine Floskeln. Höchstens 180 Wörter.
-Erfinde keine Preise, Masse oder Fakten. Wenn etwas fehlt, schreibe [BITTE ERGÄNZEN].
-
-Meine Stichworte:
-Kunde A, Einfamilienhaus, Bad komplett erneuern, Dusche bodeneben, neue Leitungen, Start ca. KW 12, Dauer 3 Wochen`;
+/** Protokoll-Tool aus Lektion 2. `href` = Download-Seite; leer = «Link folgt in Kürze». */
+export const PROTOKOLL_TOOL = {
+  href: "",
+};
 
 /** Arbeitswochen pro Jahr für den Rechner in Lektion 4 */
 export const WOCHEN = 46;

@@ -133,21 +133,21 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
 
     case 2:
       subject = "Lektion 2: Ihr erster Quick Win mit KI";
-      preheader = "Ein fertiger Prompt für Offertentexte. Kopieren, einfügen, fertig.";
+      preheader = "Teamsitzung aufnehmen, Protokoll fertig. Auch auf Schweizerdeutsch.";
       blocks = [
-        { p: "gestern ging es darum, wo im Betrieb die Zeit liegt. Heute machen Sie selbst den ersten Schritt: ChatGPT schreibt aus ein paar Stichworten den Begleittext zu einer Offerte." },
-        { p: "Ich gebe Ihnen den fertigen Prompt zum Kopieren. Das dauert fünf Minuten, und Sie sehen sofort, ob es für Sie funktioniert." },
+        { p: "gestern ging es darum, wo im Betrieb die Zeit liegt. Heute machen Sie selbst den ersten Schritt: Sie nehmen eine Teamsitzung auf, und ein kostenloses Programm schreibt daraus das Protokoll, mit Beschlüssen und Pendenzen." },
+        { p: "Sie können ganz normal Schweizerdeutsch reden. Und das Programm läuft lokal auf Ihrem Computer, die Daten bleiben im Betrieb." },
         { btn: "Lektion 2 ansehen &rarr;", href: L(2) },
-        { p: "Ein Hinweis vorab: Geben Sie in Gratis-Tools keine Kundennamen oder Adressen ein. In der Lektion zeige ich, wie Sie das einfach umgehen." },
+        { p: "Ein Hinweis vorab: Informieren Sie vor der Aufnahme alle Teilnehmenden, dass aufgenommen wird und wofür." },
       ];
       break;
 
     case 3:
       subject = "Lektion 3: Wenn die Arbeit von allein passiert";
-      preheader = "Live-Demo: Aus jeder Projekt-Mail wird automatisch ein Zeitrapport.";
+      preheader = "Zwei Demos: E-Mail-Rapportierung und AURON mit GPS-Baustellenerkennung.";
       blocks = [
-        { p: "ChatGPT hilft, aber Sie müssen immer noch jedes Mal selbst etwas eintippen. Heute zeige ich Ihnen den Schritt danach: eine Automation, die im Hintergrund läuft, ohne dass jemand daran denken muss." },
-        { p: "Konkret sehen Sie, wie bei Kohler Elektro Bern aus jeder Projekt-Mail automatisch ein Zeitrapport wird, beim richtigen Projekt. Ergebnis: <b>CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat.</b>" },
+        { p: "Das Protokoll aus Lektion 2 spart Zeit, aber Sie stossen es immer noch selbst an. Heute zeige ich Ihnen den Schritt danach: eine Automation, die im Hintergrund läuft, ohne dass jemand daran denken muss." },
+        { p: "Sie sehen zwei Beispiele: wie bei Kohler Elektro Bern aus jeder Projekt-Mail automatisch Arbeitszeit wird (<b>CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat</b>) und wie AURON die Baustelle per GPS erkennt, bis zum fertigen Rapport im Büro. Dazu: welcher der beiden Wege zu Ihrem Betrieb passt." },
         { btn: "Lektion 3 ansehen &rarr;", href: L(3) },
       ];
       break;
@@ -168,10 +168,10 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
       subject = "Lektion 5: Wie die Umsetzung wirklich aussieht";
       preheader = "Schnittstellen, Datenschutz, Tests, Schulung, Wartung. Ehrlich erklärt.";
       blocks = [
-        { p: "in der letzten Lektion bin ich ehrlich mit Ihnen: Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist mehr als ein guter Prompt." },
+        { p: "in der letzten Lektion bin ich ehrlich mit Ihnen: Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist mehr als ein Werkzeug zum Selbermachen." },
         { p: "Dazu gehören Schnittstellen zu Ihrer Software, Datenschutz nach DSG, Tests mit echten Fällen, eine Schulung für Ihr Team und Wartung. Ich zeige Ihnen, was dabei auf Sie zukommt und was wir Ihnen abnehmen." },
         { btn: "Lektion 5 ansehen &rarr;", href: L(5) },
-        { p: "Am Ende der Lektion finden Sie den Link zum kostenlosen <b>20-Minuten-Automations-Check</b>. Bringen Sie Ihre drei Aufgaben mit. Ich sage Ihnen ehrlich, welche sich lohnt und welche nicht." },
+        { p: "Am Ende der Lektion finden Sie den Link zum kostenlosen <b>20-Minuten-Automations-Check</b>. Bringen Sie Ihre drei Aufgaben mit. Ich sage Ihnen ehrlich, welche sich lohnt und welcher Weg passt: AURON oder die Anbindung an Ihre bestehende Software." },
       ];
       break;
 
@@ -208,9 +208,9 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
 
     case 8:
       subject = "Kurze Frage zum Minikurs";
-      preheader = "Haben Sie den Prompt aus Lektion 2 ausprobiert?";
+      preheader = "Haben Sie das Sitzungsprotokoll aus Lektion 2 ausprobiert?";
       blocks = [
-        { p: "darf ich kurz nachfragen: Haben Sie aus dem Kurs etwas mitgenommen? Wenn Sie den Prompt aus Lektion 2 ausprobiert haben, würde mich interessieren, wie es lief. Eine kurze Antwort auf diese Mail genügt." },
+        { p: "darf ich kurz nachfragen: Haben Sie aus dem Kurs etwas mitgenommen? Wenn Sie das Sitzungsprotokoll aus Lektion 2 ausprobiert haben, würde mich interessieren, wie es lief. Eine kurze Antwort auf diese Mail genügt." },
         { p: "Und falls die drei Aufgaben aus Lektion 1 immer noch Zeit fressen: Der 20-Minuten-Check steht weiterhin offen." },
         { btn: "Termin wählen &rarr;", href: checkUrl(c, l, stufe) },
         { p: "Das ist meine letzte Mail zum Kurs. Ihren Kurslink können Sie natürlich weiterhin nutzen." },
