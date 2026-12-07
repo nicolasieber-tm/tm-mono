@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import { StrokeIcon } from "@/components/site/blocks";
 import EmailAutoCase from "@/components/EmailAutoCase";
-import { KURS, LEKTIONEN, PROMPT_OFFERTE, UMSETZUNG, WOCHEN, type KursVideo, type Lektion } from "@/data/kurs";
+import { KURS, LEKTIONEN, PROTOKOLL_TOOL, UMSETZUNG, WOCHEN, type KursVideo, type Lektion } from "@/data/kurs";
 import { BOOK_HREF, WIDGET_KURS, type BookingPrefill } from "@/lib/booking";
 import { kursEvent, type Teilnehmer } from "./api";
 import { useNoindex } from "./noindex";
@@ -97,24 +97,25 @@ function Aufgaben({ werte, onSave }: { werte: string[]; onSave: (a: string[]) =>
   );
 }
 
-/* ---- Lektion 2: Prompt zum Kopieren ---- */
-function PromptBox() {
-  const [kopiert, setKopiert] = useState(false);
+/* ---- Lektion 2: Protokoll-Tool herunterladen ---- */
+function ProtokollBox() {
   return (
-    <div className="ku-box ku-prompt">
-      <div className="ku-box-k">Prompt zum Kopieren</div>
-      <pre>{PROMPT_OFFERTE}</pre>
+    <div className="ku-box ku-protokoll">
+      <div className="ku-box-k">Zum Selbermachen</div>
+      <h3>Sitzungsprotokoll per Sprachaufnahme</h3>
+      <ol>
+        <li><b>Herunterladen</b> und installieren, wie jedes andere Programm.</li>
+        <li><b>Teilnehmende informieren</b>, dass aufgenommen wird und wofür.</li>
+        <li><b>Aufnahme starten</b>, ganz normal reden, auch auf Schweizerdeutsch.</li>
+        <li><b>Protokoll prüfen</b>: Beschlüsse und Pendenzen kurz durchlesen, verschicken.</li>
+      </ol>
+      <p className="ku-protokoll-lokal"><StrokeIcon name="shield" size={16} /> Läuft lokal auf Ihrem Computer. Die Daten bleiben im Betrieb.</p>
       <div className="ku-box-acts">
-        <button
-          type="button"
-          className="ku-btn"
-          onClick={async () => {
-            try { await navigator.clipboard.writeText(PROMPT_OFFERTE); setKopiert(true); setTimeout(() => setKopiert(false), 2500); } catch { /* egal */ }
-          }}
-        >
-          {kopiert ? "Kopiert ✓" : "Prompt kopieren"}
-        </button>
-        <a className="ku-link" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT öffnen ›</a>
+        {PROTOKOLL_TOOL.href ? (
+          <a className="ku-btn" href={PROTOKOLL_TOOL.href} target="_blank" rel="noopener">Zur Download-Seite →</a>
+        ) : (
+          <span className="ku-link">Der Download-Link folgt in Kürze.</span>
+        )}
       </div>
     </div>
   );
@@ -333,11 +334,11 @@ export default function KursRaum() {
             </div>
 
             {lektion.extra === "aufgaben" && <Aufgaben werte={aufgaben} onSave={speichern} />}
-            {lektion.extra === "prompt" && <PromptBox />}
+            {lektion.extra === "protokoll" && <ProtokollBox />}
             {lektion.extra === "demo" && (
               <div className="ku-demo">
                 <EmailAutoCase compact />
-                <p className="ku-demo-link"><Link to="/kundenstimmen/kohler-elektro">Ganze Fallstudie Kohler Elektro lesen ›</Link></p>
+                <p className="ku-demo-link"><Link to="/kundenstimmen/kohler-elektro">Ganze Fallstudie Kohler Elektro lesen ›</Link> · <Link to="/auron">AURON ansehen ›</Link></p>
               </div>
             )}
             {lektion.extra === "rechner" && <Rechner aufgaben={aufgaben} onUse={onRechner} />}
