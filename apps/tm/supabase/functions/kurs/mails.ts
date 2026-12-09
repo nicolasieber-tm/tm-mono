@@ -138,7 +138,7 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
         { p: "gestern ging es darum, wo im Betrieb die Zeit liegt. Heute machen Sie selbst den ersten Schritt: Sie nehmen eine Teamsitzung auf, und ein kostenloses Programm schreibt daraus das Protokoll, mit Beschlüssen und Pendenzen." },
         { p: "Sie können ganz normal Schweizerdeutsch reden. Und das Programm läuft lokal auf Ihrem Computer, die Daten bleiben im Betrieb." },
         { btn: "Lektion 2 ansehen &rarr;", href: L(2) },
-        { p: "Ein Hinweis vorab: Informieren Sie vor der Aufnahme alle Teilnehmenden, dass aufgenommen wird und wofür." },
+        { p: "Unter dem Video finden Sie den Download-Link und ein kurzes Video zur Installation. Ein Hinweis vorab: Informieren Sie vor der Aufnahme alle Teilnehmenden, dass aufgenommen wird und wofür." },
       ];
       break;
 
@@ -147,17 +147,17 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
       preheader = "Zwei Demos: E-Mail-Rapportierung und AURON mit GPS-Baustellenerkennung.";
       blocks = [
         { p: "Das Protokoll aus Lektion 2 spart Zeit, aber Sie stossen es immer noch selbst an. Heute zeige ich Ihnen den Schritt danach: eine Automation, die im Hintergrund läuft, ohne dass jemand daran denken muss." },
-        { p: "Sie sehen zwei Beispiele: wie bei Kohler Elektro Bern aus jeder Projekt-Mail automatisch Arbeitszeit wird (<b>CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat</b>) und wie AURON die Baustelle per GPS erkennt, bis zum fertigen Rapport im Büro. Dazu: welcher der beiden Wege zu Ihrem Betrieb passt." },
+        { p: "Sie sehen zwei Beispiele: wie bei Kohler Elektro Bern aus jeder Projekt-Mail automatisch Arbeitszeit wird (<b>CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat</b>) und wie AURON die Baustelle per GPS erkennt, bis zum fertigen Rapport im Büro. Dazu: welcher der beiden Wege zu Ihrem Betrieb passt, und wie aus mehreren kleinen Automationen mit der Zeit ein eigener KI-Mitarbeiter entsteht." },
         { btn: "Lektion 3 ansehen &rarr;", href: L(3) },
       ];
       break;
 
     case 4:
       subject = "Lektion 4: Was bringt das in Franken?";
-      preheader = "Stunden pro Woche × Stundenansatz × 46 Wochen. Rechnen Sie mit.";
+      preheader = "Stunden pro Woche × Stundensatz × 46 Wochen. Rechnen Sie mit.";
       blocks = [
         { p: "heute wird es konkret. Nehmen Sie Ihre drei Aufgaben aus Lektion 1 und rechnen Sie nach, was sie Ihren Betrieb pro Jahr kosten." },
-        { p: "Die Rechnung ist einfach: Stunden pro Woche × Stundenansatz × 46 Arbeitswochen. Ein Beispiel: 3 Stunden pro Woche bei CHF 95 sind über das Jahr <b>CHF 13'110</b>." },
+        { p: "Die Rechnung ist einfach: Stunden pro Woche × Stundensatz × 46 Arbeitswochen. Ein Beispiel: 8 Stunden pro Woche bei CHF 85 sind über das Jahr <b>CHF 31'280</b>, nur für drei Aufgaben, die sich immer wiederholen." },
         { aufgaben: true },
         { btn: "Zum Rechner in Lektion 4 &rarr;", href: L(4) },
         { p: "Die meisten Inhaber sind überrascht, wie schnell ein fünfstelliger Betrag zusammenkommt." },
@@ -166,10 +166,10 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
 
     case 5:
       subject = "Lektion 5: Wie die Umsetzung wirklich aussieht";
-      preheader = "Schnittstellen, Datenschutz, Tests, Schulung, Wartung. Ehrlich erklärt.";
+      preheader = "Die fünf Schritte einer Automation. Ehrlich erklärt.";
       blocks = [
         { p: "in der letzten Lektion bin ich ehrlich mit Ihnen: Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist mehr als ein Werkzeug zum Selbermachen." },
-        { p: "Dazu gehören Schnittstellen zu Ihrer Software, Datenschutz nach DSG, Tests mit echten Fällen, eine Schulung für Ihr Team und Wartung. Ich zeige Ihnen, was dabei auf Sie zukommt und was wir Ihnen abnehmen." },
+        { p: "Jede Automation, die im Alltag funktioniert, durchläuft fünf Schritte: Ablauf verstehen, Programme verbinden, Datenschutz nach DSG, testen und einführen, betreuen. Ich zeige Ihnen, was dabei auf Sie zukommt. Danach entscheiden Sie selbst: machen oder machen lassen." },
         { btn: "Lektion 5 ansehen &rarr;", href: L(5) },
         { p: "Am Ende der Lektion finden Sie den Link zum kostenlosen <b>20-Minuten-Automations-Check</b>. Bringen Sie Ihre drei Aufgaben mit. Ich sage Ihnen ehrlich, welche sich lohnt und welcher Weg passt: AURON oder die Anbindung an Ihre bestehende Software." },
       ];

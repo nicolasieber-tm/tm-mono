@@ -79,7 +79,7 @@ export const LEKTIONEN: Lektion[] = [
     nr: 1,
     titel: "Wo KI im Betrieb wirklich Zeit spart",
     satz: "Weg vom Hype, hin zu dem, was im Büro jeden Tag Zeit frisst: Mails, Rapporte, Offerten und Administration.",
-    dauer: "6 Min.",
+    dauer: "5 Min.",
     text: [
       "Wenn von KI die Rede ist, denken viele an Roboter oder an Bilder, die sich ein Computer ausdenkt. Für einen Handwerksbetrieb ist das wenig hilfreich. Die echte Zeit liegt woanders: in den Arbeiten, die jede Woche gleich ablaufen und die niemand gerne macht.",
       "Typische Beispiele: Mails lesen und beantworten, Rapporte nachtragen, Offerten schreiben und nachfassen, Anfragen sortieren, Daten von einem Programm ins andere übertragen. Genau dort sind KI und Automation heute stark, weil die Arbeit klare Regeln hat und sich wiederholt.",
@@ -96,6 +96,7 @@ export const LEKTIONEN: Lektion[] = [
     text: [
       "In dieser Lektion machen Sie selbst den ersten Schritt. Ein kostenloses Programm auf Ihrem Computer nimmt Ihre Teamsitzung auf und schreibt daraus ein sauberes Protokoll: mit den Beschlüssen und den Pendenzen, also wer was bis wann erledigt.",
       "Sie können ganz normal Schweizerdeutsch reden. Das Protokoll kommt in sauberem Hochdeutsch heraus. Lesen Sie es kurz durch, bevor Sie es verschicken.",
+      "Den Link zur Download-Seite finden Sie direkt unter diesem Text. Dort gibt es auch ein kurzes Video, das die Installation Schritt für Schritt zeigt.",
       "Das Programm läuft lokal auf Ihrem Computer. Die Aufnahme wird nicht ins Internet geschickt, die Daten bleiben im Betrieb. Wichtig: Informieren Sie vor der Aufnahme alle Teilnehmenden, dass aufgenommen wird und wofür.",
     ],
     extra: "protokoll",
@@ -111,6 +112,7 @@ export const LEKTIONEN: Lektion[] = [
       "Beispiel 1 ist die E-Mail-Rapportierung bei Kohler Elektro Bern. Ein Teil der Projektarbeit passiert per Mail, die Zeit dafür ging oft verloren. Eine Automation liest jede relevante Mail, erkennt die Projektnummer und rapportiert die Zeit direkt beim richtigen Projekt in der bestehenden Zeiterfassung. Ergebnis: CHF 2'000 bis 3'000 mehr verrechnet, jeden Monat, aus derselben Arbeit.",
       "Beispiel 2 ist AURON, unsere App für die Zeiterfassung auf der Baustelle. Das Handy erkennt per GPS, wann jemand auf der Baustelle ankommt und wieder geht. Der Monteur bestätigt nur noch, und im Büro liegt der fertige Rapport bereit.",
       "Und es geht noch mehr: Ein Chatbot auf Ihrer Website beantwortet Kundenfragen auch am Abend und am Wochenende. Und statt der Combox nimmt ein Sprachassistent Ihre Anrufe entgegen: Er vereinbart direkt einen Termin, leitet dringende Fälle an die richtige Fachperson weiter oder plant einen Rückruf ein. So geht kein Auftrag mehr verloren, nur weil gerade niemand ans Telefon konnte.",
+      "Der grösste Schritt ist ein eigener KI-Mitarbeiter: ein interner KI-Agent, der Zugriff auf Ihre Abläufe und Daten hat und Ihr Team rundum unterstützt. Er beantwortet Fragen, erledigt Administratives und bereitet Offerten und Rapporte vor. Das Spannende daran: Er entsteht Schritt für Schritt. Aus mehreren kleinen Automationen wird mit der Zeit ein eigener KI-Mitarbeiter.",
       "Welcher Weg passt? Haben Sie schon eine Software, die gut läuft, wird die Automation daran angebunden, wie bei Kohler Elektro. Laufen Rapporte noch über Papier oder Excel, ist eine fertige Lösung wie AURON meist der schnellere Weg.",
     ],
     extra: "demo",
@@ -119,11 +121,14 @@ export const LEKTIONEN: Lektion[] = [
   {
     nr: 4,
     titel: "Was das in Franken bedeutet",
-    satz: "Ein einfacher Rechner: Stunden pro Woche mal Stundenansatz mal 46 Arbeitswochen. Die meisten Inhaber sind überrascht.",
+    satz: "Ein einfacher Rechner: Stunden pro Woche mal Stundensatz mal 46 Arbeitswochen. Die meisten Inhaber sind überrascht.",
     dauer: "5 Min.",
     text: [
       "Zeit ist im Betrieb schwer zu greifen. Franken nicht. Deshalb rechnen wir in dieser Lektion nach, was Ihre drei Aufgaben aus Lektion 1 pro Jahr kosten.",
-      "Die Rechnung ist bewusst einfach: Stunden pro Woche × Stundenansatz × 46 Arbeitswochen. Schätzen Sie ehrlich, eher tief als hoch. Als Stundenansatz nehmen Sie, was Sie einem Kunden für eine Stunde verrechnen würden. Denn das ist die Zeit, die Ihnen im Büro für die Baustelle fehlt.",
+      "Die Rechnung ist bewusst einfach: Stunden pro Woche × Stundensatz × 46 Arbeitswochen = Kosten pro Jahr. Schätzen Sie die Stunden ehrlich und für den ganzen Betrieb zusammengezählt, auch Ihre Abende und Samstage.",
+      "Der Stundensatz ist nicht der Lohn, sondern was eine Stunde den Betrieb kostet, mit Sozialleistungen und Arbeitsplatz. Im Zweifel nehmen Sie 80 bis 90 Franken.",
+      "Ein Beispiel: Ein Elektrobetrieb mit 10 Mitarbeitenden braucht pro Woche 4 Stunden für Rapporte, 3 Stunden für Offerten und 1 Stunde fürs Sortieren von Mails und Anfragen. Das sind 8 Stunden × 85 Franken × 46 Wochen = 31'280 Franken pro Jahr, nur für drei Aufgaben, die sich immer wiederholen.",
+      "Dazu kommen die Kosten, die auf keiner Rechnung stehen: Offerten, die liegen bleiben, Kunden, die zu lange auf eine Antwort warten, und Ihr Feierabend. Aus Erfahrung spart eine gute Automation bei solchen Aufgaben die Hälfte bis drei Viertel der Zeit.",
     ],
     extra: "rechner",
     aufgabe: "Notieren Sie sich die Zahl. Sie ist die Grundlage dafür, ob sich eine Automation für Sie lohnt.",
@@ -131,10 +136,11 @@ export const LEKTIONEN: Lektion[] = [
   {
     nr: 5,
     titel: "Wie die Umsetzung in der Praxis aussieht",
-    satz: "Schnittstellen, Datenschutz nach DSG, Tests, Schulung und Wartung: was es braucht, damit eine Automation im Alltag zuverlässig läuft.",
-    dauer: "7 Min.",
+    satz: "Die fünf Schritte vom Ablauf bis zur Betreuung, ehrlich erklärt. Danach entscheiden Sie selbst: machen oder machen lassen.",
+    dauer: "6 Min.",
     text: [
-      "Ein Werkzeug zum Selbermachen ist ein Anfang. Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist echte Arbeit. Damit Sie wissen, worauf Sie sich einlassen, hier ehrlich, was dazugehört.",
+      "Ein Werkzeug zum Selbermachen ist ein Anfang. Eine Automation, auf die sich Ihr Betrieb jeden Tag verlassen kann, ist echte Arbeit. Damit Sie wissen, worauf Sie sich einlassen, hier ehrlich, was dazugehört: Jede Automation, die im Alltag funktioniert, durchläuft fünf Schritte.",
+      "Für einen Ablauf wie die Rapporte aus Lektion 3 sind das selbst gebaut schnell mehrere Wochen Abendarbeit. Und vieles davon brauchen Sie danach nie wieder. Die ehrliche Frage ist also: Wollen Sie Ihre Abende damit verbringen, Programme zu verbinden? Oder soll es einfach funktionieren, während Sie sich um Kunden und Betrieb kümmern?",
       "Bei Kohler Elektro dauerte es von der Idee bis zum Einsatz rund drei bis vier Wochen. Den grössten Teil davon haben nicht die Mitarbeitenden gemacht, sondern wir.",
     ],
     extra: "umsetzung",
@@ -143,16 +149,20 @@ export const LEKTIONEN: Lektion[] = [
 ];
 
 export const UMSETZUNG = [
-  { ic: "zap", t: "Schnittstellen", d: "Die Automation muss mit Ihrem Mailprogramm, Ihrer Zeiterfassung, Ihrer Branchensoftware oder Buchhaltung reden. Ihre bestehende Software bleibt, wir verbinden sie." },
-  { ic: "shield", t: "Datenschutz nach DSG", d: "Kundendaten bleiben in der Schweiz oder der EU, nur das Nötigste wird verarbeitet, und es ist dokumentiert, wer was sieht." },
-  { ic: "check", t: "Tests mit echten Fällen", d: "Bevor etwas live geht, prüfen wir mit Ihren echten Mails und Aufträgen, auch mit den Sonderfällen, die es in jedem Betrieb gibt." },
-  { ic: "users", t: "Schulung", d: "Ihr Team weiss, was die Automation macht, wo es nachschauen kann und was zu tun ist, wenn einmal etwas nicht passt." },
-  { ic: "server", t: "Wartung", d: "Programme ändern sich, Abläufe auch. Wir überwachen die Automation und passen sie an, damit sie in einem Jahr noch genauso läuft." },
+  { ic: "file", t: "Ablauf verstehen", d: "Wer schickt was, an wen und in welchem Format? Und was passiert bei Ausnahmen? Das ist oft schon die Hälfte der Arbeit." },
+  { ic: "zap", t: "Programme verbinden", d: "Branchensoftware, Mail, Excel: jedes Programm hat eigene Schnittstellen und Eigenheiten. Ihre bestehende Software bleibt, wir verbinden sie." },
+  { ic: "shield", t: "Datenschutz nach DSG", d: "Wo werden Kundendaten verarbeitet, und wer hat Zugriff? Nicht jedes KI-Programm ist dafür geeignet." },
+  { ic: "check", t: "Testen & einführen", d: "Mit echten Fällen, bis es zuverlässig läuft. Und das Team muss mitziehen, sonst bleibt der Monteur beim Papier." },
+  { ic: "server", t: "Betreuen", d: "Updates, neue Abläufe, neue Mitarbeitende, die anders schreiben: Wir passen die Automation an, damit sie in einem Jahr noch genauso läuft." },
 ];
 
-/** Protokoll-Tool aus Lektion 2. `href` = Download-Seite; leer = «Link folgt in Kürze». */
-export const PROTOKOLL_TOOL = {
+/** Protokoll-Tool aus Lektion 2. `href` = Download-Seite; leer = «Link folgt in Kürze».
+    `installVideo` = Video «Installationshilfe» (gleiches Format wie bei den Lektionen);
+    leer = Platzhalter «folgt in Kürze». `installDauer` erscheint auf dem Play-Button. */
+export const PROTOKOLL_TOOL: { href: string; installVideo?: KursVideo; installDauer?: string } = {
   href: "",
+  installVideo: undefined,
+  installDauer: "",
 };
 
 /** Arbeitswochen pro Jahr für den Rechner in Lektion 4 */
