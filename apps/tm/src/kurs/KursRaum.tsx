@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import { StrokeIcon } from "@/components/site/blocks";
 import EmailAutoCase from "@/components/EmailAutoCase";
-import { KURS, LEKTIONEN, PROTOKOLL_TOOL, UMSETZUNG, WOCHEN, type KursVideo, type Lektion } from "@/data/kurs";
+import { KURS, LEKTIONEN, PROTOKOLL_TOOL, UMSETZUNG, WOCHEN, type KursVideo } from "@/data/kurs";
 import { BOOK_HREF, WIDGET_KURS, type BookingPrefill } from "@/lib/booking";
 import { kursEvent, type Teilnehmer } from "./api";
 import { useNoindex } from "./noindex";
@@ -24,17 +24,25 @@ const chf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d)
 const vorname = (name?: string) => (name || "").trim().split(/\s+/)[0] || "";
 
 /* ---- Video: Platzhalter, bis es gedreht ist; danach Klick-zum-Laden ---- */
-function Video({ video, lektion, onStart }: { video?: KursVideo; lektion: Lektion; onStart: () => void }) {
+function Video({ video, titel, label, soon, onStart }: {
+  video?: KursVideo;
+  titel: string;
+  /** Text auf dem Play-Button */
+  label: string;
+  /** Platzhalter-Texte, solange das Video fehlt */
+  soon?: { b: string; t: string };
+  onStart: () => void;
+}) {
   const [play, setPlay] = useState(false);
-  useEffect(() => setPlay(false), [lektion.nr]);
+  useEffect(() => setPlay(false), [titel]);
 
   if (!video) {
     return (
       <div className="ku-video ku-video-soon">
         <div>
           <span className="ap-feat-ic"><StrokeIcon name="camera" color="url(#tmgrad)" size={26} /></span>
-          <b>Das Video zu dieser Lektion folgt in Kürze.</b>
-          <span>Die wichtigsten Inhalte finden Sie schon jetzt unten als Text.</span>
+          <b>{soon?.b ?? "Das Video zu dieser Lektion folgt in Kürze."}</b>
+          <span>{soon?.t ?? "Die wichtigsten Inhalte finden Sie schon jetzt unten als Text."}</span>
         </div>
       </div>
     );
@@ -46,11 +54,11 @@ function Video({ video, lektion, onStart }: { video?: KursVideo; lektion: Lektio
   return (
     <div className="ku-video">
       {play ? (
-        <iframe src={src} title={lektion.titel} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        <iframe src={src} title={titel} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
       ) : (
         <button type="button" className="ku-play" onClick={() => { setPlay(true); onStart(); }}>
           <span className="ku-play-ic" aria-hidden>▶</span>
-          <span className="ku-play-t">Lektion {lektion.nr} abspielen · {lektion.dauer}</span>
+          <span className="ku-play-t">{label}</span>
           <span className="ku-play-n">Beim Abspielen wird das Video von {video.provider === "youtube" ? "YouTube" : "Vimeo"} geladen.</span>
         </button>
       )}
@@ -59,24 +67,43 @@ function Video({ video, lektion, onStart }: { video?: KursVideo; lektion: Lektio
 }
 
 /* ---- Lektion 1: die drei Aufgaben ---- */
+const sauber = (x: string[]) => x.map((s) => s.trim()).filter(Boolean);
+
 function Aufgaben({ werte, onSave }: { werte: string[]; onSave: (a: string[]) => Promise<void> }) {
   const [a, setA] = useState<string[]>(() => [0, 1, 2].map((i) => werte[i] ?? ""));
   const [status, setStatus] = useState<"" | "speichert" | "ok" | "fehler">("");
-  useEffect(() => { setA([0, 1, 2].map((i) => werte[i] ?? "")); }, [werte]);
+  // Änderungszähler: gespeichert ist nur, was seit dem Speichern nicht mehr geändert wurde
+  const version = useRef(0);
+  const gespeichert = useRef(0);
+
+  // Kursdaten von aussen übernehmen (z. B. nach dem Laden), aber nie ungespeicherte Eingaben überschreiben
+  useEffect(() => {
+    if (version.current !== gespeichert.current) return;
+    setA((alt) => (JSON.stringify(sauber(alt)) === JSON.stringify(werte) ? alt : [0, 1, 2].map((i) => werte[i] ?? "")));
+  }, [werte]);
+
+  const save = useCallback(async (x: string[]) => {
+    const v = version.current;
+    setStatus("speichert");
+    try { await onSave(sauber(x)); gespeichert.current = Math.max(gespeichert.current, v); setStatus("ok"); }
+    catch { setStatus("fehler"); }
+  }, [onSave]);
+
+  // automatisch speichern, kurz nachdem nicht mehr getippt wird
+  useEffect(() => {
+    if (version.current === gespeichert.current) return;
+    const t = setTimeout(() => save(a), 1200);
+    return () => clearTimeout(t);
+  }, [a, save]);
 
   return (
     <form
       className="ku-box ku-aufgaben"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setStatus("speichert");
-        try { await onSave(a.map((x) => x.trim()).filter(Boolean)); setStatus("ok"); }
-        catch { setStatus("fehler"); }
-      }}
+      onSubmit={(e) => { e.preventDefault(); save(a); }}
     >
       <div className="ku-box-k">Ihre Hausaufgabe</div>
       <h3>Die drei nervigsten wiederkehrenden Aufgaben</h3>
-      <p>Wir merken sie uns für Sie. Sie tauchen im Rechner in Lektion 4 und beim Check wieder auf.</p>
+      <p>Wir speichern sie automatisch für Sie. Sie tauchen im Rechner in Lektion 4 und beim Check wieder auf.</p>
       {a.map((v, i) => (
         <label key={i}>
           <span>{i + 1}.</span>
@@ -84,7 +111,8 @@ function Aufgaben({ werte, onSave }: { werte: string[]; onSave: (a: string[]) =>
             value={v}
             maxLength={300}
             placeholder={["z. B. Wochenrapporte nachtragen", "z. B. Offerten schreiben und nachfassen", "z. B. Mails sortieren und beantworten"][i]}
-            onChange={(e) => { const n = [...a]; n[i] = e.target.value; setA(n); setStatus(""); }}
+            onChange={(e) => { const n = [...a]; n[i] = e.target.value; version.current++; setA(n); setStatus(""); }}
+            onBlur={() => { if (version.current !== gespeichert.current) save(a); }}
           />
         </label>
       ))}
@@ -98,7 +126,7 @@ function Aufgaben({ werte, onSave }: { werte: string[]; onSave: (a: string[]) =>
 }
 
 /* ---- Lektion 2: Protokoll-Tool herunterladen ---- */
-function ProtokollBox() {
+function ProtokollBox({ onVideoStart }: { onVideoStart: () => void }) {
   return (
     <div className="ku-box ku-protokoll">
       <div className="ku-box-k">Zum Selbermachen</div>
@@ -117,15 +145,35 @@ function ProtokollBox() {
           <span className="ku-link">Der Download-Link folgt in Kürze.</span>
         )}
       </div>
+
+      <div className="ku-install">
+        <h4><StrokeIcon name="camera" color="url(#tmgrad)" size={18} /> Installationshilfe</h4>
+        <p>Schritt für Schritt: So installieren Sie das Programm und machen Ihre erste Aufnahme.</p>
+        <Video
+          video={PROTOKOLL_TOOL.installVideo}
+          titel="Installationshilfe: Protokoll-Programm"
+          label={`Installationshilfe abspielen${PROTOKOLL_TOOL.installDauer ? ` · ${PROTOKOLL_TOOL.installDauer}` : ""}`}
+          soon={{ b: "Das Video zur Installation folgt in Kürze.", t: "Bis dahin helfen die vier Schritte oben." }}
+          onStart={onVideoStart}
+        />
+      </div>
     </div>
   );
 }
 
 /* ---- Lektion 4: Rechner ---- */
-function Rechner({ aufgaben, onUse }: { aufgaben: string[]; onUse: (v: Record<string, number>) => void }) {
-  const namen = [0, 1, 2].map((i) => aufgaben[i] || `Aufgabe ${i + 1}`);
+function Rechner({ aufgaben, onAufgaben, onUse }: { aufgaben: string[]; onAufgaben: (a: string[]) => Promise<void>; onUse: (v: Record<string, number>) => void }) {
+  // die eigenen Aufgaben aus Lektion 1; hier änderbar, falls Lektion 1 übersprungen wurde
+  const [namen, setNamen] = useState(() => [0, 1, 2].map((i) => aufgaben[i] ?? ""));
+  const namenGeaendert = useRef(false);
+  useEffect(() => { if (!namenGeaendert.current) setNamen([0, 1, 2].map((i) => aufgaben[i] ?? "")); }, [aufgaben]);
+  useEffect(() => {
+    if (!namenGeaendert.current) return;
+    const t = setTimeout(() => { onAufgaben(sauber(namen)).catch(() => {}); }, 1200);
+    return () => clearTimeout(t);
+  }, [namen, onAufgaben]);
   const [std, setStd] = useState([2, 1.5, 1]);
-  const [ansatz, setAnsatz] = useState(95);
+  const [ansatz, setAnsatz] = useState(85);
   const proWoche = std.reduce((s, x) => s + x, 0);
   const franken = proWoche * ansatz * WOCHEN;
 
@@ -139,20 +187,34 @@ function Rechner({ aufgaben, onUse }: { aufgaben: string[]; onUse: (v: Record<st
   return (
     <div className="ni-calc ku-calc">
       <div className="ni-calc-in">
+        {!aufgaben.length && (
+          <p className="ku-calc-hint">Tragen Sie Ihre drei Aufgaben aus Lektion 1 direkt hier ein.</p>
+        )}
         {namen.map((n, i) => (
-          <label className="ni-field" key={i}>
-            <span className="lbl">{n}<small> · Stunden pro Woche</small></span>
+          <div className="ni-field" key={i}>
+            <span className="lbl">
+              <input
+                className="ku-calc-name"
+                value={n}
+                maxLength={300}
+                placeholder={`Aufgabe ${i + 1}`}
+                aria-label={`Aufgabe ${i + 1}`}
+                onChange={(e) => { namenGeaendert.current = true; const x = [...namen]; x[i] = e.target.value; setNamen(x); }}
+              />
+              <small>Stunden pro Woche</small>
+            </span>
             <span className="val">{std[i].toString().replace(".", ",")} Std.</span>
             <input
               type="range" min={0} max={10} step={0.5} value={std[i]}
+              aria-label={`${n.trim() || `Aufgabe ${i + 1}`}: Stunden pro Woche`}
               onChange={(e) => { touched.current = true; const s = [...std]; s[i] = Number(e.target.value); setStd(s); }}
             />
-          </label>
+          </div>
         ))}
         <label className="ni-field">
-          <span className="lbl">Ihr Stundenansatz</span>
+          <span className="lbl">Ihr Stundensatz<small> · Kosten pro Stunde</small></span>
           <span className="val">CHF {ansatz}</span>
-          <input type="range" min={60} max={180} step={5} value={ansatz}
+          <input type="range" min={50} max={180} step={5} value={ansatz}
             onChange={(e) => { touched.current = true; setAnsatz(Number(e.target.value)); }} />
         </label>
       </div>
@@ -160,7 +222,7 @@ function Rechner({ aufgaben, onUse }: { aufgaben: string[]; onUse: (v: Record<st
         <span className="k">Wert dieser Zeit pro Jahr</span>
         <b>CHF {chf(franken)}</b>
         <span className="h">{proWoche.toString().replace(".", ",")} Std. pro Woche · {chf(proWoche * WOCHEN)} Std. pro Jahr</span>
-        <p>So viel Arbeitszeit steckt jedes Jahr in diesen drei Aufgaben. Nicht alles lässt sich automatisieren, aber oft ein grosser Teil davon.</p>
+        <p>So viel Arbeitszeit steckt jedes Jahr in diesen drei Aufgaben. Aus Erfahrung spart eine gute Automation die Hälfte bis drei Viertel davon: <b>CHF {chf(franken / 2)} bis {chf(franken * 0.75)}</b> pro Jahr.</p>
         <small>{proWoche.toString().replace(".", ",")} Std. × CHF {ansatz} × {WOCHEN} Wochen. Eine Schätzung, keine Garantie.</small>
       </div>
     </div>
@@ -261,10 +323,10 @@ export default function KursRaum() {
   }, [token, n]);
 
   const aufgaben = tn?.aufgaben ?? [];
-  const speichern = async (a: string[]) => {
-    const r = await kursEvent(token, "aufgaben", 1, { aufgaben: a });
+  const speichern = useCallback(async (a: string[]) => {
+    const r = await kursEvent(token, "aufgaben", n, { aufgaben: a });
     setTn((t) => ({ ...(t ?? { ok: true }), aufgaben: r.aufgaben ?? a }));
-  };
+  }, [token, n]);
   const onRechner = useCallback((v: Record<string, number>) => { kursEvent(token, "rechner", 4, v).catch(() => {}); }, [token]);
   const onCheck = () => { kursEvent(token, "check_klick", n).catch(() => {}); };
 
@@ -326,7 +388,7 @@ export default function KursRaum() {
           </div>
 
           <article className="ku-lesson" key={n}>
-            <Video video={lektion.video} lektion={lektion} onStart={() => kursEvent(token, "video_start", n).catch(() => {})} />
+            <Video video={lektion.video} titel={lektion.titel} label={`Lektion ${lektion.nr} abspielen · ${lektion.dauer}`} onStart={() => kursEvent(token, "video_start", n).catch(() => {})} />
             <div className="ku-lesson-body">
               <div className="meta">Lektion {n} von 5 · {lektion.dauer}</div>
               <h1>{lektion.titel}</h1>
@@ -334,14 +396,14 @@ export default function KursRaum() {
             </div>
 
             {lektion.extra === "aufgaben" && <Aufgaben werte={aufgaben} onSave={speichern} />}
-            {lektion.extra === "protokoll" && <ProtokollBox />}
+            {lektion.extra === "protokoll" && <ProtokollBox onVideoStart={() => kursEvent(token, "video_start", n, { video: "installation" }).catch(() => {})} />}
             {lektion.extra === "demo" && (
               <div className="ku-demo">
                 <EmailAutoCase compact />
                 <p className="ku-demo-link"><Link to="/kundenstimmen/kohler-elektro">Ganze Fallstudie Kohler Elektro lesen ›</Link> · <Link to="/auron">AURON ansehen ›</Link></p>
               </div>
             )}
-            {lektion.extra === "rechner" && <Rechner aufgaben={aufgaben} onUse={onRechner} />}
+            {lektion.extra === "rechner" && <Rechner aufgaben={aufgaben} onAufgaben={speichern} onUse={onRechner} />}
             {lektion.extra === "umsetzung" && <Umsetzung />}
 
             {lektion.aufgabe && (
