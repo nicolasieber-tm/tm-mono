@@ -121,7 +121,7 @@ export function kursMail(stufe: number, l: MailLead, c: MailCtx): Mail {
   switch (stufe) {
     case 1:
       subject = "Ihr Minikurs startet: Lektion 1 von 5";
-      preheader = "Wo KI im Handwerksbetrieb wirklich Zeit spart, in 6 Minuten.";
+      preheader = "Wo KI im Handwerksbetrieb wirklich Zeit spart, in 5 Minuten.";
       blocks = [
         { p: "schön, dass Sie dabei sind. Der Kurs hat fünf kurze Lektionen, zusammen gut eine halbe Stunde, ohne Fachchinesisch. Alle sind schon freigeschaltet: Sie können alles an einem Abend schauen oder jeden Tag eine. Ich erinnere Sie die nächsten Tage per Mail an die nächste Lektion." },
         { p: "Heute geht es um die Frage, wo KI in einem Handwerksbetrieb wirklich Zeit spart. Kleiner Vorgriff: nicht auf der Baustelle, sondern im Büro. Bei Mails, Rapporten, Offerten und Administration." },
