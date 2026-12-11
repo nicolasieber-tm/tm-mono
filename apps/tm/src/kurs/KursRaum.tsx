@@ -185,8 +185,8 @@ function GseitDownload() {
         <div className="ku-dl-warn ku-dl-win">
           <p><b>Windows warnt beim Herunterladen und beim ersten Start.</b> {t.name} ist noch nicht bei Microsoft registriert, deshalb ist Windows vorsichtig. Das Programm ist sicher und läuft komplett auf Ihrem Computer. So geht es weiter:</p>
           <ol>
-            <li>Erscheint beim Download die Meldung, die Datei werde selten heruntergeladen oder könne unsicher sein: in der Download-Liste auf die <b>drei Punkte «…»</b> klicken und <b>«Behalten»</b> wählen.</li>
-            <li>Im nächsten Fenster unten auf den <b>kleinen Pfeil</b> bzw. <b>«Mehr anzeigen»</b> klicken und dann <b>«Trotzdem behalten»</b>.</li>
+            <li>In <b>Edge</b>: Erscheint beim Download die Meldung, die Datei werde selten heruntergeladen oder könne unsicher sein, in der Download-Liste auf die <b>drei Punkte «…»</b> klicken und <b>«Behalten»</b> wählen.</li>
+            <li>Im nächsten Fenster unten auf den <b>kleinen Pfeil</b> bzw. <b>«Mehr anzeigen»</b> klicken und dann <b>«Trotzdem behalten»</b>. In <b>Chrome</b> geht es gleich über das Download-Symbol oben rechts, die Knöpfe heissen dort je nach Version etwas anders, zum Beispiel «Gefährliche Datei herunterladen».</li>
             <li>Datei öffnen. Zeigt Windows «Der Computer wurde durch Windows geschützt», auf <b>«Weitere Informationen»</b> und dann auf <b>«Trotzdem ausführen»</b> klicken.</li>
           </ol>
         </div>
