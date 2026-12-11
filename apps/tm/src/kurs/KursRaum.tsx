@@ -182,7 +182,14 @@ function GseitDownload() {
       )}
 
       {haupt && system === "windows" && (
-        <p className="ku-dl-warn">Beim ersten Start zeigt Windows eventuell «Der Computer wurde durch Windows geschützt». Klicken Sie auf <b>«Weitere Informationen»</b> und dann auf <b>«Trotzdem ausführen»</b>.</p>
+        <div className="ku-dl-warn ku-dl-win">
+          <p><b>Windows warnt beim Herunterladen und beim ersten Start.</b> {t.name} ist noch nicht bei Microsoft registriert, deshalb ist Windows vorsichtig. Das Programm ist sicher und läuft komplett auf Ihrem Computer. So geht es weiter:</p>
+          <ol>
+            <li>Erscheint beim Download die Meldung, die Datei werde selten heruntergeladen oder könne unsicher sein: in der Download-Liste auf die <b>drei Punkte «…»</b> klicken und <b>«Behalten»</b> wählen.</li>
+            <li>Im nächsten Fenster unten auf den <b>kleinen Pfeil</b> bzw. <b>«Mehr anzeigen»</b> klicken und dann <b>«Trotzdem behalten»</b>.</li>
+            <li>Datei öffnen. Zeigt Windows «Der Computer wurde durch Windows geschützt», auf <b>«Weitere Informationen»</b> und dann auf <b>«Trotzdem ausführen»</b> klicken.</li>
+          </ol>
+        </div>
       )}
       {haupt && system === "mac" && (
         <p className="ku-dl-warn">Datei öffnen und {t.name} auf den Ordner «Applications» ziehen. Danach {t.name} im Ordner «Programme» starten.</p>
