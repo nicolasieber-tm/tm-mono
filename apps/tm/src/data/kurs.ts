@@ -94,9 +94,9 @@ export const LEKTIONEN: Lektion[] = [
     satz: "Teamsitzung aufnehmen, Protokoll fertig: mit Beschlüssen und Pendenzen, auch auf Schweizerdeutsch. Die Lektion zum Selbermachen.",
     dauer: "6 Min.",
     text: [
-      "In dieser Lektion machen Sie selbst den ersten Schritt. Ein kostenloses Programm auf Ihrem Computer nimmt Ihre Teamsitzung auf und schreibt daraus ein sauberes Protokoll: mit den Beschlüssen und den Pendenzen, also wer was bis wann erledigt.",
+      "In dieser Lektion machen Sie selbst den ersten Schritt. Gseit, ein kostenloses Programm für Ihren Computer, nimmt Ihre Teamsitzung auf und schreibt daraus ein sauberes Protokoll: mit den Beschlüssen und den Pendenzen, also wer was bis wann erledigt.",
       "Sie können ganz normal Schweizerdeutsch reden. Das Protokoll kommt in sauberem Hochdeutsch heraus. Lesen Sie es kurz durch, bevor Sie es verschicken.",
-      "Den Link zur Download-Seite finden Sie direkt unter diesem Text. Dort gibt es auch ein kurzes Video, das die Installation Schritt für Schritt zeigt.",
+      "Den Download für Mac und Windows finden Sie direkt unter diesem Text, zusammen mit einem kurzen Video, das die Installation Schritt für Schritt zeigt.",
       "Das Programm läuft lokal auf Ihrem Computer. Die Aufnahme wird nicht ins Internet geschickt, die Daten bleiben im Betrieb. Wichtig: Informieren Sie vor der Aufnahme alle Teilnehmenden, dass aufgenommen wird und wofür.",
     ],
     extra: "protokoll",
@@ -156,11 +156,25 @@ export const UMSETZUNG = [
   { ic: "server", t: "Betreuen", d: "Updates, neue Abläufe, neue Mitarbeitende, die anders schreiben: Wir passen die Automation an, damit sie in einem Jahr noch genauso läuft." },
 ];
 
-/** Protokoll-Tool aus Lektion 2. `href` = Download-Seite; leer = «Link folgt in Kürze».
+/** Protokoll-Tool aus Lektion 2: Gseit.
+    Die Installer liegen öffentlich unter github.com/timosieber/gseit-download.
+    `releases/latest/download/…` zeigt immer auf die neueste Version, bei einem
+    Update von Gseit muss hier also nichts geändert werden.
     `installVideo` = Video «Installationshilfe» (gleiches Format wie bei den Lektionen);
     leer = Platzhalter «folgt in Kürze». `installDauer` erscheint auf dem Play-Button. */
-export const PROTOKOLL_TOOL: { href: string; installVideo?: KursVideo; installDauer?: string } = {
-  href: "",
+const GSEIT_DL = "https://github.com/timosieber/gseit-download/releases/latest/download";
+export const PROTOKOLL_TOOL: {
+  name: string;
+  mac: { href: string; groesse: string; hinweis: string };
+  windows: { href: string; groesse: string; hinweis: string };
+  modelle: string;
+  installVideo?: KursVideo;
+  installDauer?: string;
+} = {
+  name: "Gseit",
+  mac: { href: `${GSEIT_DL}/Gseit-Mac.dmg`, groesse: "17 MB", hinweis: "Mac mit Apple-Chip (M1 oder neuer)" },
+  windows: { href: `${GSEIT_DL}/Gseit-Windows-Setup.exe`, groesse: "11 MB", hinweis: "Windows 10 oder 11, 64 Bit" },
+  modelle: "Beim ersten Start lädt Gseit einmalig die Sprachmodelle herunter, etwa 6,5 GB. Empfohlen sind 16 GB Arbeitsspeicher.",
   installVideo: undefined,
   installDauer: "",
 };

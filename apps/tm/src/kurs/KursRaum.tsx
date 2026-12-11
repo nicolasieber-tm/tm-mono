@@ -125,33 +125,103 @@ function Aufgaben({ werte, onSave }: { werte: string[]; onSave: (a: string[]) =>
   );
 }
 
-/* ---- Lektion 2: Protokoll-Tool herunterladen ---- */
+/* ---- Lektion 2: Gseit herunterladen, passend zum Betriebssystem ---- */
+type System = "mac" | "windows" | "mobil" | "anderes";
+
+/** Erkennt das Betriebssystem im Browser. Läuft erst nach dem Laden (nicht beim Vorrendern). */
+function erkenneSystem(): System {
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string; mobile?: boolean } };
+  const ua = nav.userAgent || "";
+  const plattform = (nav.userAgentData?.platform || nav.platform || "").toLowerCase();
+  // iPadOS meldet sich als Mac, hat aber einen Touchscreen
+  const ipad = /macintosh/i.test(ua) && nav.maxTouchPoints > 1;
+  if (nav.userAgentData?.mobile || ipad || /android|iphone|ipad|ipod|mobile/i.test(ua)) return "mobil";
+  if (plattform.includes("mac") || /mac os x|macintosh/i.test(ua)) return "mac";
+  if (plattform.includes("win") || /windows/i.test(ua)) return "windows";
+  return "anderes";
+}
+
+function GseitDownload() {
+  const [system, setSystem] = useState<System | null>(null);
+  const [alle, setAlle] = useState(false);
+  useEffect(() => setSystem(erkenneSystem()), []);
+
+  const t = PROTOKOLL_TOOL;
+  const knopf = (os: "mac" | "windows") => {
+    const d = t[os];
+    return (
+      <a className="ku-btn ku-dl-btn" href={d.href} download>
+        <StrokeIcon name="download" size={18} /> {t.name} für {os === "mac" ? "Mac" : "Windows"} herunterladen
+      </a>
+    );
+  };
+  const zeile = (os: "mac" | "windows") => (
+    <li>
+      <a href={t[os].href} download>{t.name} für {os === "mac" ? "Mac" : "Windows"}</a>
+      <span>{t[os].hinweis} · {t[os].groesse}</span>
+    </li>
+  );
+  const haupt = system === "mac" || system === "windows" ? system : null;
+
+  return (
+    <div className="ku-dl">
+      {system === null ? (
+        <div className="ku-dl-wait" aria-hidden />
+      ) : haupt ? (
+        <>
+          {knopf(haupt)}
+          <p className="ku-dl-meta">{t[haupt].hinweis} · {t[haupt].groesse}</p>
+        </>
+      ) : (
+        <p className="ku-dl-hinweis">
+          <StrokeIcon name="phone" size={18} />
+          {system === "mobil"
+            ? <span><b>{t.name} läuft auf dem Computer, nicht auf dem Handy.</b> Öffnen Sie diese Lektion am Mac oder Windows-PC, den Link finden Sie in der Kurs-Mail. Ihre Aufnahmen können Sie aber gut mit dem Handy machen und danach in {t.name} öffnen.</span>
+            : <span><b>{t.name} gibt es für Mac und Windows.</b> Für Ihr Betriebssystem gibt es leider noch keine Version.</span>}
+        </p>
+      )}
+
+      {haupt && system === "windows" && (
+        <p className="ku-dl-warn">Beim ersten Start zeigt Windows eventuell «Der Computer wurde durch Windows geschützt». Klicken Sie auf <b>«Weitere Informationen»</b> und dann auf <b>«Trotzdem ausführen»</b>.</p>
+      )}
+      {haupt && system === "mac" && (
+        <p className="ku-dl-warn">Datei öffnen und {t.name} auf den Ordner «Applications» ziehen. Danach {t.name} im Ordner «Programme» starten.</p>
+      )}
+
+      {system !== null && (haupt ? (
+        <button type="button" className="ku-link ku-dl-mehr" aria-expanded={alle} onClick={() => setAlle((a) => !a)}>
+          {alle ? "Weniger anzeigen" : "Für ein anderes Betriebssystem herunterladen"}
+        </button>
+      ) : null)}
+      {system !== null && (!haupt || alle) && (
+        <ul className="ku-dl-alle">{zeile("mac")}{zeile("windows")}</ul>
+      )}
+      <p className="ku-dl-modelle">{t.modelle}</p>
+    </div>
+  );
+}
+
+/* ---- Lektion 2: Protokoll-Tool ---- */
 function ProtokollBox({ onVideoStart }: { onVideoStart: () => void }) {
   return (
     <div className="ku-box ku-protokoll">
       <div className="ku-box-k">Zum Selbermachen</div>
-      <h3>Sitzungsprotokoll per Sprachaufnahme</h3>
+      <h3>Sitzungsprotokoll per Sprachaufnahme mit {PROTOKOLL_TOOL.name}</h3>
       <ol>
-        <li><b>Herunterladen</b> und installieren, wie jedes andere Programm.</li>
+        <li><b>{PROTOKOLL_TOOL.name} herunterladen</b> und installieren, wie jedes andere Programm.</li>
         <li><b>Teilnehmende informieren</b>, dass aufgenommen wird und wofür.</li>
         <li><b>Aufnahme starten</b>, ganz normal reden, auch auf Schweizerdeutsch.</li>
         <li><b>Protokoll prüfen</b>: Beschlüsse und Pendenzen kurz durchlesen, verschicken.</li>
       </ol>
       <p className="ku-protokoll-lokal"><StrokeIcon name="shield" size={16} /> Läuft lokal auf Ihrem Computer. Die Daten bleiben im Betrieb.</p>
-      <div className="ku-box-acts">
-        {PROTOKOLL_TOOL.href ? (
-          <a className="ku-btn" href={PROTOKOLL_TOOL.href} target="_blank" rel="noopener">Zur Download-Seite →</a>
-        ) : (
-          <span className="ku-link">Der Download-Link folgt in Kürze.</span>
-        )}
-      </div>
+      <GseitDownload />
 
       <div className="ku-install">
         <h4><StrokeIcon name="camera" color="url(#tmgrad)" size={18} /> Installationshilfe</h4>
         <p>Schritt für Schritt: So installieren Sie das Programm und machen Ihre erste Aufnahme.</p>
         <Video
           video={PROTOKOLL_TOOL.installVideo}
-          titel="Installationshilfe: Protokoll-Programm"
+          titel={`Installationshilfe: ${PROTOKOLL_TOOL.name}`}
           label={`Installationshilfe abspielen${PROTOKOLL_TOOL.installDauer ? ` · ${PROTOKOLL_TOOL.installDauer}` : ""}`}
           soon={{ b: "Das Video zur Installation folgt in Kürze.", t: "Bis dahin helfen die vier Schritte oben." }}
           onStart={onVideoStart}
