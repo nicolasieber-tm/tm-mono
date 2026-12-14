@@ -299,7 +299,11 @@ function Rechner({ aufgaben, onAufgaben, onUse }: { aufgaben: string[]; onAufgab
         <span className="k">Wert dieser Zeit pro Jahr</span>
         <b>CHF {chf(franken)}</b>
         <span className="h">{proWoche.toString().replace(".", ",")} Std. pro Woche · {chf(proWoche * WOCHEN)} Std. pro Jahr</span>
-        <p>So viel Arbeitszeit steckt jedes Jahr in diesen drei Aufgaben. Aus Erfahrung spart eine gute Automation die Hälfte bis drei Viertel davon: <b>CHF {chf(franken / 2)} bis {chf(franken * 0.75)}</b> pro Jahr.</p>
+        <p>So viel Arbeitszeit steckt jedes Jahr in diesen drei Aufgaben. Aus Erfahrung spart eine gute Automation die Hälfte bis drei Viertel davon.</p>
+        <div className="ku-calc-spar">
+          <span className="k">Sparpotenzial pro Jahr</span>
+          <strong>CHF&nbsp;{chf(franken / 2)} – {chf(franken * 0.75)}</strong>
+        </div>
         <small>{proWoche.toString().replace(".", ",")} Std. × CHF {ansatz} × {WOCHEN} Wochen. Eine Schätzung, keine Garantie.</small>
       </div>
     </div>
