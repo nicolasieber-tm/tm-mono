@@ -228,3 +228,7 @@
 
 .ku-foot-note { margin-top: 28px; text-align: center; font-size: .92rem; color: var(--muted); }
 .ku-foot-note a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+.ku-calc-spar { margin-top: 18px; width: 100%; padding: 16px 20px; border-radius: 16px; background: rgba(255,255,255,.7);
+  border: 1px solid rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 6px; }
+.ku-calc-spar strong { font-size: clamp(1.4rem, 3vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 700; color: var(--fg);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
