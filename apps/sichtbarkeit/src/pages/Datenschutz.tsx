@@ -202,9 +202,9 @@ const Datenschutz = () => {
               Google Invisible reCAPTCHA für den Schutz gegen Bots und Spam sowie YouTube für
               das Einbetten von Videos. Diese Dienste der amerikanischen Google LLC verwenden
               unter anderem Cookies und infolgedessen werden Daten an Google in den USA
-              übertragen. Google hat sich verpflichtet, einen angemessenen Datenschutz gemäss
-              dem amerikanisch-europäischen und dem amerikanisch-schweizerischen Privacy Shield
-              zu gewährleisten.
+              übertragen. Soweit ein Anbieter zertifiziert ist, stützen
+              wir uns auf das Swiss-U.S. bzw. EU-U.S. Data Privacy Framework, andernfalls auf
+              geeignete Garantien wie Standardvertragsklauseln.
             </p>
           </section>
 

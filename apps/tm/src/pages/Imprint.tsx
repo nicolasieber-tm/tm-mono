@@ -4,7 +4,7 @@ const Imprint = () => {
   return (
     <LegalPageLayout
       title="Impressum"
-      intro="Angaben gemaess den schweizerischen Informationspflichten fuer das Angebot von Trending Media KLG."
+      intro="Angaben gemäss den schweizerischen Informationspflichten für das Angebot von Trending Media KLG."
     >
       <LegalSection title="Trending Media KLG">
         <p>
@@ -47,29 +47,29 @@ const Imprint = () => {
 
       <LegalSection title="Haftungsausschluss">
         <p>
-          Der Autor uebernimmt keinerlei Gewaehr hinsichtlich der inhaltlichen
-          Richtigkeit, Genauigkeit, Aktualitaet, Zuverlaessigkeit und
-          Vollstaendigkeit der Informationen.
+          Der Autor übernimmt keinerlei Gewähr hinsichtlich der inhaltlichen
+          Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und
+          Vollständigkeit der Informationen.
         </p>
         <p>
-          Haftungsansprueche gegen den Autor wegen Schaeden materieller oder
+          Haftungsansprüche gegen den Autor wegen Schäden materieller oder
           immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw.
-          Nichtnutzung der veroeffentlichten Informationen, durch Missbrauch
-          der Verbindung oder durch technische Stoerungen entstanden sind,
+          Nichtnutzung der veröffentlichten Informationen, durch Missbrauch
+          der Verbindung oder durch technische Störungen entstanden sind,
           werden ausgeschlossen.
         </p>
         <p>
-          Alle Angebote sind unverbindlich. Der Autor behaelt es sich
-          ausdruecklich vor, Teile der Seiten oder das gesamte Angebot ohne
-          besondere Ankuendigung zu veraendern, zu ergaenzen, zu loeschen oder
-          die Veroeffentlichung zeitweise oder endgueltig einzustellen.
+          Alle Angebote sind unverbindlich. Der Autor behält es sich
+          ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne
+          besondere Ankündigung zu verändern, zu ergänzen, zu löschen oder
+          die Veröffentlichung zeitweise oder endgültig einzustellen.
         </p>
       </LegalSection>
 
-      <LegalSection title="Haftungsausschluss fuer Links">
+      <LegalSection title="Haftungsausschluss für Links">
         <p>
           Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres
-          Verantwortungsbereichs. Es wird jegliche Verantwortung fuer solche
+          Verantwortungsbereichs. Es wird jegliche Verantwortung für solche
           Webseiten abgelehnt. Der Zugriff und die Nutzung solcher Webseiten
           erfolgen auf eigene Gefahr des jeweiligen Nutzers.
         </p>
@@ -78,10 +78,10 @@ const Imprint = () => {
       <LegalSection title="Urheberrechte">
         <p>
           Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder
-          anderen Dateien auf dieser Website gehoeren ausschliesslich der Firma
-          Trending Media KLG oder den speziell genannten Rechteinhabern. Fuer
+          anderen Dateien auf dieser Website gehören ausschliesslich der Firma
+          Trending Media KLG oder den speziell genannten Rechteinhabern. Für
           die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung
-          des Urheberrechtstraegers im Voraus einzuholen.
+          des Urheberrechtsträgers im Voraus einzuholen.
         </p>
         <p>Quelle: SwissAnwalt</p>
       </LegalSection>

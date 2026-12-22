@@ -266,7 +266,7 @@ export default function PropertiesPanel({
                     zone === 'header'
                       ? 'Kopfbereich: erscheint nur auf Seite 1 (ausser Wiederholen aktiv)'
                       : zone === 'body'
-                      ? 'Fliessbereich: waechst mit der Positions-Tabelle ueber mehrere Seiten'
+                      ? 'Fliessbereich: wächst mit der Positions-Tabelle über mehrere Seiten'
                       : 'Fussbereich: erscheint nur auf der letzten Seite (z.B. Total, IBAN)'
                   }
                 >
@@ -279,7 +279,7 @@ export default function PropertiesPanel({
             {(selectedElement.anchor ?? 'header') === 'header' &&
               'Kopfbereich - nur Seite 1 (ausser Wiederholen).'}
             {(selectedElement.anchor ?? 'header') === 'body' &&
-              'Fliesst mit der Tabelle ueber alle Seiten.'}
+              'Fliesst mit der Tabelle über alle Seiten.'}
             {(selectedElement.anchor ?? 'header') === 'footer' &&
               'Nur letzte Seite (Total, QR, IBAN).'}
           </p>

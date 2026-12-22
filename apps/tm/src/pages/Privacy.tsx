@@ -32,36 +32,36 @@ const Privacy = () => {
 
       <LegalSection title="Allgemeiner Hinweis">
         <p>
-          Gestuetzt auf Artikel 13 der schweizerischen Bundesverfassung und den
+          Gestützt auf Artikel 13 der schweizerischen Bundesverfassung und den
           datenschutzrechtlichen Bestimmungen des Bundes
           (Datenschutzgesetz, DSG) hat jede Person Anspruch auf Schutz ihrer
-          Privatsphaere sowie auf Schutz vor Missbrauch ihrer persoenlichen
+          Privatsphäre sowie auf Schutz vor Missbrauch ihrer persönlichen
           Daten. Die Betreiber dieser Seiten nehmen den Schutz Ihrer
-          persoenlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen
+          persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen
           Daten vertraulich und entsprechend der gesetzlichen
           Datenschutzvorschriften sowie dieser Datenschutzerklärung.
         </p>
         <p>
-          In Zusammenarbeit mit unseren Hosting-Providern bemuehen wir uns, die
-          Datenbanken so gut wie moeglich vor fremden Zugriffen, Verlusten,
-          Missbrauch oder vor Faelschung zu schuetzen.
+          In Zusammenarbeit mit unseren Hosting-Providern bemühen wir uns, die
+          Datenbanken so gut wie möglich vor fremden Zugriffen, Verlusten,
+          Missbrauch oder vor Fälschung zu schützen.
         </p>
         <p>
-          Wir weisen darauf hin, dass die Datenuebertragung im Internet (z.B.
-          bei der Kommunikation per E-Mail) Sicherheitsluecken aufweisen kann.
-          Ein lueckenloser Schutz der Daten vor dem Zugriff durch Dritte ist
-          nicht moeglich.
+          Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B.
+          bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann.
+          Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist
+          nicht möglich.
         </p>
         <p>
-          Durch die Nutzung dieser Website erklaeren Sie sich mit der Erhebung,
-          Verarbeitung und Nutzung von Daten gemaess der nachfolgenden
-          Beschreibung einverstanden. Diese Website kann grundsaetzlich ohne
+          Durch die Nutzung dieser Website erklären Sie sich mit der Erhebung,
+          Verarbeitung und Nutzung von Daten gemäss der nachfolgenden
+          Beschreibung einverstanden. Diese Website kann grundsätzlich ohne
           Registrierung besucht werden. Dabei werden Daten wie beispielsweise
           aufgerufene Seiten bzw. Namen der abgerufenen Datei, Datum und
           Uhrzeit zu statistischen Zwecken auf dem Server gespeichert, ohne
           dass diese Daten unmittelbar auf Ihre Person bezogen werden.
           Personenbezogene Daten, insbesondere Name, Adresse oder E-Mail-Adresse
-          werden soweit moeglich auf freiwilliger Basis erhoben. Ohne Ihre
+          werden soweit möglich auf freiwilliger Basis erhoben. Ohne Ihre
           Einwilligung erfolgt keine Weitergabe der Daten an Dritte.
         </p>
       </LegalSection>
@@ -70,22 +70,22 @@ const Privacy = () => {
         <p>
           Personendaten sind alle Angaben, die sich auf eine bestimmte oder
           bestimmbare Person beziehen. Eine betroffene Person ist eine Person,
-          ueber die Personendaten bearbeitet werden. Bearbeiten umfasst jeden
-          Umgang mit Personendaten, unabhaengig von den angewandten Mitteln und
+          über die Personendaten bearbeitet werden. Bearbeiten umfasst jeden
+          Umgang mit Personendaten, unabhängig von den angewandten Mitteln und
           Verfahren, insbesondere das Aufbewahren, Bekanntgeben, Beschaffen,
-          Loeschen, Speichern, Veraendern, Vernichten und Verwenden von
+          Löschen, Speichern, Verändern, Vernichten und Verwenden von
           Personendaten.
         </p>
         <p>
           Wir bearbeiten Personendaten im Einklang mit dem schweizerischen
-          Datenschutzrecht. Im Uebrigen bearbeiten wir, soweit und sofern die
-          EU-DSGVO anwendbar ist, Personendaten gemaess folgenden
+          Datenschutzrecht. Im Übrigen bearbeiten wir, soweit und sofern die
+          EU-DSGVO anwendbar ist, Personendaten gemäss folgenden
           Rechtsgrundlagen im Zusammenhang mit Art. 6 Abs. 1 DSGVO:
         </p>
         <p>
           Einwilligung (Art. 6 Abs. 1 S. 1 lit. a. DSGVO)
           <br />
-          Vertragserfuellung und vorvertragliche Anfragen (Art. 6 Abs. 1 S. 1
+          Vertragserfüllung und vorvertragliche Anfragen (Art. 6 Abs. 1 S. 1
           lit. b. DSGVO)
           <br />
           Rechtliche Verpflichtung (Art. 6 Abs. 1 S. 1 lit. c. DSGVO)
@@ -95,10 +95,10 @@ const Privacy = () => {
           Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f. DSGVO)
         </p>
         <p>
-          Wir bearbeiten Personendaten fuer jene Dauer, die fuer den jeweiligen
-          Zweck oder die jeweiligen Zwecke erforderlich ist. Bei laenger
+          Wir bearbeiten Personendaten für jene Dauer, die für den jeweiligen
+          Zweck oder die jeweiligen Zwecke erforderlich ist. Bei länger
           dauernden Aufbewahrungspflichten aufgrund von gesetzlichen und
-          sonstigen Pflichten, denen wir unterliegen, schraenken wir die
+          sonstigen Pflichten, denen wir unterliegen, schränken wir die
           Bearbeitung entsprechend ein.
         </p>
       </LegalSection>
@@ -108,13 +108,13 @@ const Privacy = () => {
           Nach Massgabe des Art. 13 DSGVO teilen wir Ihnen die
           Rechtsgrundlagen unserer Datenverarbeitungen mit. Sofern die
           Rechtsgrundlage in der Datenschutzerklärung nicht genannt wird, gilt
-          Folgendes: Die Rechtsgrundlage fuer die Einholung von Einwilligungen
-          ist Art. 6 Abs. 1 lit. a und Art. 7 DSGVO, die Rechtsgrundlage fuer
-          die Verarbeitung zur Erfuellung unserer Leistungen und Durchfuehrung
+          Folgendes: Die Rechtsgrundlage für die Einholung von Einwilligungen
+          ist Art. 6 Abs. 1 lit. a und Art. 7 DSGVO, die Rechtsgrundlage für
+          die Verarbeitung zur Erfüllung unserer Leistungen und Durchführung
           vertraglicher Massnahmen sowie Beantwortung von Anfragen ist Art. 6
-          Abs. 1 lit. b DSGVO, die Rechtsgrundlage fuer die Verarbeitung zur
-          Erfuellung unserer rechtlichen Verpflichtungen ist Art. 6 Abs. 1 lit.
-          c DSGVO. Die Rechtsgrundlage fuer die Verarbeitung zur Wahrung
+          Abs. 1 lit. b DSGVO, die Rechtsgrundlage für die Verarbeitung zur
+          Erfüllung unserer rechtlichen Verpflichtungen ist Art. 6 Abs. 1 lit.
+          c DSGVO. Die Rechtsgrundlage für die Verarbeitung zur Wahrung
           unserer berechtigten Interessen ist Art. 6 Abs. 1 lit. f DSGVO.
         </p>
       </LegalSection>
@@ -122,59 +122,59 @@ const Privacy = () => {
       <LegalSection title="Sicherheitsmassnahmen">
         <p>
           Wir treffen nach Massgabe der gesetzlichen Vorgaben unter
-          Beruecksichtigung des Stands der Technik, der Implementierungskosten
-          und der Art, des Umfangs, der Umstaende und der Zwecke der
+          Berücksichtigung des Stands der Technik, der Implementierungskosten
+          und der Art, des Umfangs, der Umstände und der Zwecke der
           Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeiten
-          und des Ausmasses der Bedrohung der Rechte und Freiheiten natuerlicher
+          und des Ausmasses der Bedrohung der Rechte und Freiheiten natürlicher
           Personen geeignete technische und organisatorische Massnahmen, um ein
-          dem Risiko angemessenes Schutzniveau zu gewaehrleisten.
+          dem Risiko angemessenes Schutzniveau zu gewährleisten.
         </p>
         <p>
-          Zu den Massnahmen gehoeren insbesondere die Sicherung der
-          Vertraulichkeit, Integritaet und Verfuegbarkeit von Daten durch
+          Zu den Massnahmen gehören insbesondere die Sicherung der
+          Vertraulichkeit, Integrität und Verfügbarkeit von Daten durch
           Kontrolle des physischen und elektronischen Zugangs zu den Daten als
           auch des sie betreffenden Zugriffs, der Eingabe, der Weitergabe, der
-          Sicherung der Verfuegbarkeit und ihrer Trennung.
+          Sicherung der Verfügbarkeit und ihrer Trennung.
         </p>
       </LegalSection>
 
-      <LegalSection title="Uebermittlung von personenbezogenen Daten">
+      <LegalSection title="Übermittlung von personenbezogenen Daten">
         <p>
           Im Rahmen unserer Verarbeitung von personenbezogenen Daten kommt es
           vor, dass die Daten an andere Stellen, Unternehmen, rechtlich
-          selbststaendige Organisationseinheiten oder Personen uebermittelt oder
-          sie ihnen gegenueber offengelegt werden. In solchen Faellen beachten
+          selbstständige Organisationseinheiten oder Personen übermittelt oder
+          sie ihnen gegenüber offengelegt werden. In solchen Fällen beachten
           wir die gesetzlichen Vorgaben und schliessen insbesondere
-          entsprechende Vertraege bzw. Vereinbarungen, die dem Schutz Ihrer
-          Daten dienen, mit den Empfaengern Ihrer Daten ab.
+          entsprechende Verträge bzw. Vereinbarungen, die dem Schutz Ihrer
+          Daten dienen, mit den Empfängern Ihrer Daten ab.
         </p>
       </LegalSection>
 
       <LegalSection title="Datenverarbeitung in Drittländern">
         <p>
           Sofern wir Daten in einem Drittland, d.h. ausserhalb der
-          Europaeischen Union (EU) oder des Europaeischen Wirtschaftsraums
+          Europäischen Union (EU) oder des Europäischen Wirtschaftsraums
           (EWR), verarbeiten oder die Verarbeitung im Rahmen der
           Inanspruchnahme von Diensten Dritter oder der Offenlegung bzw.
-          Uebermittlung von Daten an andere Personen, Stellen oder Unternehmen
+          Übermittlung von Daten an andere Personen, Stellen oder Unternehmen
           stattfindet, erfolgt dies nur im Einklang mit den gesetzlichen
           Vorgaben.
         </p>
       </LegalSection>
 
-      <LegalSection title="Datenschutzerklärung fuer Cookies">
+      <LegalSection title="Datenschutzerklärung für Cookies">
         <p>
           Diese Website verwendet Cookies. Cookies sind Textdateien, die Daten
           von besuchten Websites oder Domains enthalten und von einem Browser
           auf dem Computer des Benutzers gespeichert werden. Ein Cookie dient
-          in erster Linie dazu, die Informationen ueber einen Benutzer waehrend
+          in erster Linie dazu, die Informationen über einen Benutzer während
           oder nach seinem Besuch innerhalb eines Onlineangebotes zu speichern.
         </p>
         <p>
           Die folgenden Cookie-Typen und Funktionen werden unterschieden:
         </p>
         <p>
-          Temporaere Cookies (Session-Cookies): Werden spaetestens geloescht,
+          Temporäre Cookies (Session-Cookies): Werden spätestens gelöscht,
           nachdem ein Nutzer ein Online-Angebot verlassen und seinen Browser
           geschlossen hat.
           <br />
@@ -183,70 +183,68 @@ const Privacy = () => {
           <br />
           First-Party-Cookies: Werden von uns selbst gesetzt.
           <br />
-          Third-Party-Cookies: Werden hauptsaechlich von Werbetreibenden
+          Third-Party-Cookies: Werden hauptsächlich von Werbetreibenden
           verwendet.
           <br />
-          Notwendige Cookies: Fuer den Betrieb einer Webseite unbedingt
+          Notwendige Cookies: Für den Betrieb einer Webseite unbedingt
           erforderlich.
           <br />
           Statistik-, Marketing- und Personalisierung-Cookies: Werden im Rahmen
-          der Reichweitenmessung sowie fuer Nutzerprofile eingesetzt.
+          der Reichweitenmessung sowie für Nutzerprofile eingesetzt.
           <br />
           Speicherdauer: Sofern wir Ihnen keine expliziten Angaben zur
           Speicherdauer von permanenten Cookies mitteilen, gehen Sie bitte davon
           aus, dass die Speicherdauer bis zu zwei Jahre betragen kann.
         </p>
         <p>
-          Widerruf und Widerspruch (Opt-Out): Sie koennen Ihren Widerspruch
-          mittels der Einstellungen Ihres Browsers erklaeren, z.B. indem Sie
+          Widerruf und Widerspruch (Opt-Out): Sie können Ihren Widerspruch
+          mittels der Einstellungen Ihres Browsers erklären, z.B. indem Sie
           die Nutzung von Cookies deaktivieren. Ein Widerspruch gegen den
           Einsatz von Cookies zu Zwecken des Onlinemarketings kann auch unter
-          optout.aboutads.info und youronlinechoices.com erklaert werden.
+          optout.aboutads.info und youronlinechoices.com erklärt werden.
         </p>
       </LegalSection>
 
-      <LegalSection title="Datenschutzerklärung fuer SSL-/TLS-Verschluesselung">
+      <LegalSection title="Datenschutzerklärung für SSL-/TLS-Verschlüsselung">
         <p>
-          Diese Website nutzt aus Gruenden der Sicherheit und zum Schutz der
-          Uebertragung vertraulicher Inhalte eine SSL-/TLS-Verschluesselung.
-          Eine verschluesselte Verbindung erkennen Sie daran, dass die
+          Diese Website nutzt aus Gründen der Sicherheit und zum Schutz der
+          Übertragung vertraulicher Inhalte eine SSL-/TLS-Verschlüsselung.
+          Eine verschlüsselte Verbindung erkennen Sie daran, dass die
           Adresszeile des Browsers von "http://" auf "https://" wechselt und an
           dem Schloss-Symbol in Ihrer Browserzeile. Wenn die SSL- bzw.
-          TLS-Verschluesselung aktiviert ist, koennen die Daten, die Sie an uns
-          uebermitteln, nicht von Dritten mitgelesen werden.
+          TLS-Verschlüsselung aktiviert ist, können die Daten, die Sie an uns
+          übermitteln, nicht von Dritten mitgelesen werden.
         </p>
       </LegalSection>
 
-      <LegalSection title="Datenschutzerklärung fuer Server-Log-Files">
+      <LegalSection title="Datenschutzerklärung für Server-Log-Files">
         <p>
           Der Provider dieser Website erhebt und speichert automatisch
           Informationen in so genannten Server-Log-Files, die Ihr Browser
-          automatisch an uns uebermittelt. Dies sind: Browsertyp und -version,
+          automatisch an uns übermittelt. Dies sind: Browsertyp und -version,
           verwendetes Betriebssystem, Referrer URL, Hostname des zugreifenden
           Rechners, Uhrzeit der Serveranfrage. Diese Daten sind nicht
-          bestimmten Personen zuordenbar. Eine Zusammenfuehrung dieser Daten mit
+          bestimmten Personen zuordenbar. Eine Zusammenführung dieser Daten mit
           anderen Datenquellen wird nicht vorgenommen.
         </p>
       </LegalSection>
 
       <LegalSection title="Dienste von Dritten">
         <p>
-          Diese Website verwendet allenfalls Google Maps fuer das Einbetten von
-          Karten, Google Invisible reCAPTCHA fuer den Schutz gegen Bots und
-          Spam sowie YouTube fuer das Einbetten von Videos. Diese Dienste der
-          amerikanischen Google LLC verwenden unter anderem Cookies und
-          infolgedessen werden Daten an Google in den USA uebertragen. Google
-          hat sich verpflichtet, einen angemessenen Datenschutz gemaess dem
-          amerikanisch-europaeischen und dem amerikanisch-schweizerischen
-          Privacy Shield zu gewaehrleisten.
+          Diese Website bindet Schriftarten von Google Fonts sowie, erst nach
+          Ihrem Klick, Videos von YouTube oder Vimeo ein. Dabei können
+          Personendaten wie Ihre IP-Adresse in die USA übermittelt werden.
+          Soweit ein Anbieter zertifiziert ist, stützen wir uns auf das
+          Swiss-U.S. bzw. EU-U.S. Data Privacy Framework, andernfalls auf
+          geeignete Garantien wie Standardvertragsklauseln.
         </p>
       </LegalSection>
 
-      <LegalSection title="Datenschutzerklärung fuer Kontaktformular">
+      <LegalSection title="Datenschutzerklärung für Kontaktformular">
         <p>
           Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden
           Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort
-          angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und fuer den
+          angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den
           Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir
           nicht ohne Ihre Einwilligung weiter.
         </p>
@@ -255,22 +253,22 @@ const Privacy = () => {
       <LegalSection title="Rechte betroffener Personen">
         <p>Sie haben folgende Rechte in Bezug auf Ihre personenbezogenen Daten:</p>
         <p>
-          Recht auf Bestaetigung, ob betreffende personenbezogene Daten
+          Recht auf Bestätigung, ob betreffende personenbezogene Daten
           verarbeitet werden.
           <br />
-          Recht auf Auskunft ueber die zu Ihrer Person gespeicherten
+          Recht auf Auskunft über die zu Ihrer Person gespeicherten
           personenbezogenen Daten.
           <br />
           Recht auf Berichtigung unrichtiger personenbezogener Daten.
           <br />
-          Recht auf Loeschung (Recht auf Vergessen werden) bei Vorliegen der
+          Recht auf Löschung (Recht auf Vergessen werden) bei Vorliegen der
           gesetzlichen Voraussetzungen.
           <br />
-          Recht auf Einschraenkung der Verarbeitung bei Vorliegen der
+          Recht auf Einschränkung der Verarbeitung bei Vorliegen der
           gesetzlichen Voraussetzungen.
           <br />
-          Recht auf Datenuebertragbarkeit, Erhalt Ihrer Daten in einem
-          strukturierten, gaengigen und maschinenlesbaren Format.
+          Recht auf Datenübertragbarkeit, Erhalt Ihrer Daten in einem
+          strukturierten, gängigen und maschinenlesbaren Format.
           <br />
           Recht auf Widerspruch gegen die Verarbeitung Sie betreffender
           personenbezogener Daten.
@@ -279,24 +277,10 @@ const Privacy = () => {
           jederzeit.
         </p>
         <p>
-          Zur Ausuebung Ihrer Rechte wenden Sie sich bitte an:{" "}
+          Zur Ausübung Ihrer Rechte wenden Sie sich bitte an:{" "}
           <a className="text-foreground underline underline-offset-4" href="mailto:info@trendingmedia.ch">
             info@trendingmedia.ch
           </a>
-        </p>
-      </LegalSection>
-
-      <LegalSection title="Datenschutzerklärung fuer Google Analytics">
-        <p>
-          Diese Website benutzt Google Analytics, einen Webanalysedienst der
-          Google Ireland Limited. Ueber die gewonnenen Statistiken koennen wir
-          unser Angebot verbessern und fuer Sie als Nutzer interessanter
-          ausgestalten. Rechtsgrundlage fuer die Nutzung von Google Analytics
-          ist Art. 6 Abs. 1 S. 1 lit. f DS-GVO. Die im Rahmen von Google
-          Analytics von Ihrem Browser uebermittelte IP-Adresse wird nicht mit
-          anderen Daten von Google zusammengefuehrt. Die IP-Adressen werden
-          anonymisiert (IP-Masking), sodass eine Personenbeziehbarkeit
-          ausgeschlossen werden kann.
         </p>
       </LegalSection>
 
@@ -499,45 +483,45 @@ const Privacy = () => {
       <LegalSection title="Hinweis zur Datenweitergabe in die USA">
         <p>
           Auf unserer Website sind unter anderem Tools von Unternehmen mit Sitz
-          in den USA eingebunden. Wenn diese Tools aktiv sind, koennen Ihre
+          in den USA eingebunden. Wenn diese Tools aktiv sind, können Ihre
           personenbezogenen Daten an die US-Server der jeweiligen Unternehmen
           weitergegeben werden. Wir weisen darauf hin, dass die USA kein
           sicherer Drittstaat im Sinne des EU-Datenschutzrechts sind. Wir haben
-          auf diese Verarbeitungstaetigkeiten keinen Einfluss.
+          auf diese Verarbeitungstätigkeiten keinen Einfluss.
         </p>
       </LegalSection>
 
       <LegalSection title="Urheberrechte">
         <p>
           Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder
-          anderen Dateien auf der Website gehoeren ausschliesslich dem Betreiber
-          dieser Website oder den speziell genannten Rechteinhabern. Fuer die
-          Reproduktion von saemtlichen Dateien ist die schriftliche Zustimmung
-          des Urheberrechtstraegers im Voraus einzuholen.
+          anderen Dateien auf der Website gehören ausschliesslich dem Betreiber
+          dieser Website oder den speziell genannten Rechteinhabern. Für die
+          Reproduktion von sämtlichen Dateien ist die schriftliche Zustimmung
+          des Urheberrechtsträgers im Voraus einzuholen.
         </p>
       </LegalSection>
 
       <LegalSection title="Allgemeiner Haftungsausschluss">
         <p>
-          Alle Angaben unseres Internetangebotes wurden sorgfaeltig geprueft.
-          Wir bemuehen uns, unser Informationsangebot aktuell, inhaltlich
-          richtig und vollstaendig anzubieten. Trotzdem kann das Auftreten von
-          Fehlern nicht voellig ausgeschlossen werden, womit wir keine Garantie
-          fuer Vollstaendigkeit, Richtigkeit und Aktualitaet uebernehmen
-          koennen. Haftungsansprueche aus Schaeden materieller oder ideeller Art,
+          Alle Angaben unseres Internetangebotes wurden sorgfältig geprüft.
+          Wir bemühen uns, unser Informationsangebot aktuell, inhaltlich
+          richtig und vollständig anzubieten. Trotzdem kann das Auftreten von
+          Fehlern nicht völlig ausgeschlossen werden, womit wir keine Garantie
+          für Vollständigkeit, Richtigkeit und Aktualität übernehmen
+          können. Haftungsansprüche aus Schäden materieller oder ideeller Art,
           die durch die Nutzung der angebotenen Informationen verursacht wurden,
-          sind ausgeschlossen, sofern kein nachweislich vorsaetzliches oder
-          grob fahrlaessiges Verschulden vorliegt.
+          sind ausgeschlossen, sofern kein nachweislich vorsätzliches oder
+          grob fahrlässiges Verschulden vorliegt.
         </p>
       </LegalSection>
 
-      <LegalSection title="Aenderungen">
+      <LegalSection title="Änderungen">
         <p>
-          Wir koennen diese Datenschutzerklärung jederzeit ohne
-          Vorankuendigung anpassen. Es gilt die jeweils aktuelle, auf unserer
+          Wir können diese Datenschutzerklärung jederzeit ohne
+          Vorankündigung anpassen. Es gilt die jeweils aktuelle, auf unserer
           Website publizierte Fassung. Soweit die Datenschutzerklärung Teil
           einer Vereinbarung mit Ihnen ist, werden wir Sie im Falle einer
-          Aktualisierung ueber die Aenderung per E-Mail oder auf andere
+          Aktualisierung über die Änderung per E-Mail oder auf andere
           geeignete Weise informieren.
         </p>
       </LegalSection>

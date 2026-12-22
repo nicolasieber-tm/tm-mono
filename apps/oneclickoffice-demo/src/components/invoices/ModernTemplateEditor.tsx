@@ -99,7 +99,7 @@ const PLACEHOLDERS = [
   { key: 'ansprechpersonAnrede', label: 'Ansprechperson Anrede', type: 'text', color: '#6366f1', bgColor: '#e0e7ff' },
   { key: 'ansprechpersonAnredeBrief', label: 'Ansprechperson Höflichkeitsanrede ohne Name', type: 'text', color: '#6366f1', bgColor: '#e0e7ff' },
   { key: 'ansprechpersonHoeflichkeitsanrede', label: 'Ansprechperson Höflichkeitsanrede', type: 'text', color: '#6366f1', bgColor: '#e0e7ff' },
-  { key: 'mitarbeiterName', label: 'Zustaendiger Mitarbeiter', type: 'text', color: '#10b981', bgColor: '#d1fae5' },
+  { key: 'mitarbeiterName', label: 'Zuständiger Mitarbeiter', type: 'text', color: '#10b981', bgColor: '#d1fae5' },
   { key: 'mitarbeiterStundensatz', label: 'Mitarbeiter Stundensatz', type: 'text', color: '#10b981', bgColor: '#d1fae5' },
   { key: 'klientAnrede', label: 'Klient Anrede', type: 'text', color: '#8b5cf6', bgColor: '#f3e8ff' },
   { key: 'klientAnredeBrief', label: 'Klient Höflichkeitsanrede ohne Name', type: 'text', color: '#8b5cf6', bgColor: '#f3e8ff' },
@@ -150,14 +150,14 @@ function getTableBounds(elements: Element[]): { startY: number; endY: number; ro
   const headers = tableElements.filter((e) => e.tableColumn === 'header');
   if (headers.length === 0) return null;
   const startY = Math.min(...headers.map((h) => h.y));
-  // Durchschnittliche Zeilenhoehe aus den Data-Columns schaetzen
+  // Durchschnittliche Zeilenhöhe aus den Data-Columns schätzen
   const dataCols = tableElements.filter((e) => e.tableColumn !== 'header');
   const rowSpacing = dataCols[0]?.rowSpacing ?? 8;
   const fontSize = dataCols[0]?.fontSize ?? 11;
   const lineHeight = dataCols[0]?.tableLineHeight ?? 1.5;
   const rowHeight = fontSize * lineHeight + rowSpacing * 2;
   // Ende der Tabelle bei Header + 1 Daten-Zeile ist die Designposition.
-  // Tatsaechliche Laenge haengt von Daten ab - wir zeigen 1 Zeile unter Header.
+  // Tatsächliche Länge hängt von Daten ab - wir zeigen 1 Zeile unter Header.
   const headerHeight = headers[0]?.height ?? 30;
   const endY = startY + headerHeight + rowHeight;
   return { startY, endY, rowHeight };
@@ -166,14 +166,14 @@ function getTableBounds(elements: Element[]): { startY: number; endY: number; ro
 /**
  * Ankerlinien: gestrichelte horizontale Linien an den Zonen-Grenzen.
  * Blau = Header-Ende / Tabellen-Start
- * Orange = Footer-Anfang (geschaetzt bei bei 15 Positionen)
+ * Orange = Footer-Anfang (geschätzt bei bei 15 Positionen)
  */
 function ZoneGuides({ elements, canvasWidth }: { elements: Element[]; canvasWidth: number }) {
   const bounds = getTableBounds(elements);
   if (!bounds) return null;
 
   const { startY, rowHeight } = bounds;
-  // Schaetze Footer-Anfang: Tabelle mit 15 Zeilen als "typisch"
+  // Schätze Footer-Anfang: Tabelle mit 15 Zeilen als "typisch"
   const estimatedFooterY = startY + 30 + 15 * rowHeight + 20;
 
   const lineStyle = (color: string, y: number, label: string) => (
@@ -213,13 +213,13 @@ function ZoneGuides({ elements, canvasWidth }: { elements: Element[]; canvasWidt
     <>
       {lineStyle('#3b82f6', startY, 'Kopf-Ende / Tabellen-Start')}
       {estimatedFooterY < 1123 &&
-        lineStyle('#f59e0b', estimatedFooterY, 'Geschaetzter Fuss-Start (bei 15 Positionen)')}
+        lineStyle('#f59e0b', estimatedFooterY, 'Geschätzter Fuss-Start (bei 15 Positionen)')}
     </>
   );
 }
 
 /**
- * Zeigt einen Warn-Badge unten rechts wenn Elemente ueberlappen koennten.
+ * Zeigt einen Warn-Badge unten rechts wenn Elemente überlappen könnten.
  * Die Heuristik: Elemente mit anchor!=footer UND y > (table bottom at 15 rows).
  */
 function PageBreakIndicator({ elements }: { elements: Element[] }) {
@@ -227,7 +227,7 @@ function PageBreakIndicator({ elements }: { elements: Element[] }) {
   if (!bounds) return null;
 
   // Konfliktelemente: Elemente die unterhalb der Tabelle beginnen und NICHT
-  // als footer markiert sind - werden bei echten Rechnungen ueberlappt.
+  // als footer markiert sind - werden bei echten Rechnungen überlappt.
   const { startY, rowHeight } = bounds;
   const tableAt15Rows = startY + 30 + 15 * rowHeight + 20;
 
@@ -263,7 +263,7 @@ function PageBreakIndicator({ elements }: { elements: Element[] }) {
         &#9888;&#65039; {conflicts.length} Layout-Konflikt{conflicts.length === 1 ? '' : 'e'}
       </div>
       <div style={{ lineHeight: 1.4 }}>
-        Bei ca. 15+ Positionen ueberlappt die Tabelle diese Elemente.
+        Bei ca. 15+ Positionen überlappt die Tabelle diese Elemente.
         <br />
         Empfehlung: als <strong>Fuss</strong> markieren.
       </div>
@@ -353,8 +353,8 @@ export default function ModernTemplateEditor({
       selection.clearSelection();
       history.pushState(elements.filter(el => !ids.includes(el.id)));
       toast({
-        title: ids.length > 1 ? `${ids.length} Elemente geloescht` : 'Element geloescht',
-        description: 'Die ausgewaehlten Elemente wurden entfernt',
+        title: ids.length > 1 ? `${ids.length} Elemente gelöscht` : 'Element gelöscht',
+        description: 'Die ausgewählten Elemente wurden entfernt',
       });
     },
     [elements, selection, history, toast],
@@ -364,7 +364,7 @@ export default function ModernTemplateEditor({
     const restored = history.undo();
     if (restored) {
       setElements(restored);
-      toast({ title: 'Rueckgaengig', description: 'Aenderung wurde rueckgaengig gemacht' });
+      toast({ title: 'Rückgängig', description: 'Änderung wurde rückgängig gemacht' });
     }
   }, [history, toast]);
 
@@ -372,7 +372,7 @@ export default function ModernTemplateEditor({
     const restored = history.redo();
     if (restored) {
       setElements(restored);
-      toast({ title: 'Wiederherstellen', description: 'Aenderung wurde wiederhergestellt' });
+      toast({ title: 'Wiederherstellen', description: 'Änderung wurde wiederhergestellt' });
     }
   }, [history, toast]);
 
@@ -396,7 +396,7 @@ export default function ModernTemplateEditor({
   const deckblattHydratedRef = useRef(false);
 
   // v0.7.0: Migration-Wizard State
-  // Zeige beim Oeffnen alter Templates (ohne anchor-Attribute) einen Dialog
+  // Zeige beim Öffnen alter Templates (ohne anchor-Attribute) einen Dialog
   // mit automatischer Zuordnung zu Header/Body/Footer-Zonen.
   const [showMigrationWizard, setShowMigrationWizard] = useState(false);
   const [migrationPreview, setMigrationPreview] = useState<{
@@ -411,14 +411,14 @@ export default function ModernTemplateEditor({
     }
   }, [initialHtml, initialCss]);
 
-  // v0.7.0: Nach dem Parsen pruefen ob Template migriert werden sollte
+  // v0.7.0: Nach dem Parsen prüfen ob Template migriert werden sollte
   useEffect(() => {
     if (elements.length === 0) return;
     // Wenn mindestens ein Element einen anchor hat -> bereits migriert
     const hasAnchors = elements.some((e) => e.anchor !== undefined);
     if (hasAnchors) return;
 
-    // "Spaeter erinnern" check via localStorage
+    // "Später erinnern" check via localStorage
     const dismissKey = `migration_wizard_dismissed_${templateId}`;
     const dismissedUntil = localStorage.getItem(dismissKey);
     if (dismissedUntil && Date.now() < parseInt(dismissedUntil, 10)) return;
@@ -477,20 +477,20 @@ export default function ModernTemplateEditor({
     setShowMigrationWizard(false);
     toast({
       title: 'Template migriert',
-      description: `${migrationPreview?.header ?? 0} Kopf, ${migrationPreview?.body ?? 0} Fliess, ${migrationPreview?.footer ?? 0} Fuss zugeordnet. Bitte manuell pruefen und speichern.`,
+      description: `${migrationPreview?.header ?? 0} Kopf, ${migrationPreview?.body ?? 0} Fliess, ${migrationPreview?.footer ?? 0} Fuss zugeordnet. Bitte manuell prüfen und speichern.`,
     });
   };
 
   const dismissMigrationLater = () => {
-    // 14 Tage "Spaeter erinnern"
+    // 14 Tage "Später erinnern"
     const until = Date.now() + 14 * 24 * 60 * 60 * 1000;
     localStorage.setItem(`migration_wizard_dismissed_${templateId}`, String(until));
     setShowMigrationWizard(false);
   };
 
   const dismissMigrationManual = () => {
-    // User waehlt "manuell pruefen" - wir schliessen den Wizard, markieren
-    // aber nicht dauerhaft. User kann ueber das neue Property-Panel jedes
+    // User wählt "manuell prüfen" - wir schliessen den Wizard, markieren
+    // aber nicht dauerhaft. User kann über das neue Property-Panel jedes
     // Element einzeln zuordnen.
     setShowMigrationWizard(false);
   };
@@ -1140,7 +1140,7 @@ export default function ModernTemplateEditor({
 
       const processedTableGroups = new Set<string>();
 
-      // v0.7.0: Helper fuer Zonen-Attribute. Wird auf jedes HTML-Tag gesetzt,
+      // v0.7.0: Helper für Zonen-Attribute. Wird auf jedes HTML-Tag gesetzt,
       // damit die Edge Function beim Paginieren die Seitennummer pro Zone
       // korrekt behandeln kann (Header nur Seite 1, Footer nur letzte Seite).
       const anchorAttrs = (el: Element): string => {
@@ -1233,7 +1233,7 @@ export default function ModernTemplateEditor({
             `;
           });
 
-          // Default-Anchor der Positions-Tabelle: body (fliesst ueber Seiten)
+          // Default-Anchor der Positions-Tabelle: body (fliesst über Seiten)
           const tableAnchor = firstHeader?.anchor ?? 'body';
           const containerDataAttrs = `data-table-group-id="${firstHeader?.tableGroupId}" data-is-positions-table="true" data-table-border-color="${borderColor}" data-table-border-width="${borderWidth}" data-table-border-style="${borderStyle}" data-row-spacing="${rowSpacing}" data-column-spacing="${columnSpacing}" data-alternating-rows="${alternatingRows}" data-alternate-row-color="${alternateRowColor}" data-anchor="${tableAnchor}"`;
 
@@ -1364,8 +1364,8 @@ export default function ModernTemplateEditor({
       html += '</div>';
 
       // v0.7.0: Body-Fragment speichern (kein verschachteltes <!DOCTYPE>).
-      // Die Edge Function (wrapPage) laedt die Page-Wrapper-CSS selbst.
-      // parseHtmlToElements nutzt DOMParser und ist resilient gegenueber
+      // Die Edge Function (wrapPage) lädt die Page-Wrapper-CSS selbst.
+      // parseHtmlToElements nutzt DOMParser und ist resilient gegenüber
       // beiden Formaten (alte mit DOCTYPE / neue nur Body).
       return { fullHtml: html, css };
     },
@@ -1439,8 +1439,8 @@ export default function ModernTemplateEditor({
 
   // ── Preview ───────────────────────────────────────────────────────────
   // v0.7.0: Preview nutzt jetzt DENSELBEN Serialisierer wie die Produktion
-  // (generateHtmlCssForElements), damit Editor-Vorschau und tatsaechliche
-  // Rechnung visuell uebereinstimmen. Realistische Positionsanzahl (15)
+  // (generateHtmlCssForElements), damit Editor-Vorschau und tatsächliche
+  // Rechnung visuell übereinstimmen. Realistische Positionsanzahl (15)
   // macht den Overlap-Bug bei fixen Footer-Elementen sofort sichtbar.
   const handlePreview = () => {
     // Merke: dieselben Keys wie die Edge Function (generate-invoice-pdf)
@@ -1449,16 +1449,16 @@ export default function ModernTemplateEditor({
       kundeAnrede: 'Frau',
       kundeAnredeBrief: 'Sehr geehrte Frau',
       kundeHoeflichkeitsanrede: 'Sehr geehrte Frau Musterfirma AG',
-      ansprechperson: 'Max Mueller',
-      ansprechpersonName: 'Max Mueller',
+      ansprechperson: 'Max Müller',
+      ansprechpersonName: 'Max Müller',
       ansprechpersonVorname: 'Max',
-      ansprechpersonNachname: 'Mueller',
+      ansprechpersonNachname: 'Müller',
       ansprechpersonAnrede: 'Herr',
       ansprechpersonAnredeBrief: 'Sehr geehrter Herr',
-      ansprechpersonHoeflichkeitsanrede: 'Sehr geehrter Herr Mueller',
+      ansprechpersonHoeflichkeitsanrede: 'Sehr geehrter Herr Müller',
       firmenAdresse: 'Musterstrasse 123',
       firmenPLZ: '8000',
-      firmenOrt: 'Zuerich',
+      firmenOrt: 'Zürich',
       firmenTelefon: '+41 44 123 45 67',
       firmenEmail: 'info@musterfirma.ch',
       firmenWebsite: 'www.musterfirma.ch',
@@ -1493,11 +1493,11 @@ export default function ModernTemplateEditor({
       mwst: '143.65 CHF',
       mwstSatz: '7.7%',
       betrag: "1'993.65 CHF",
-      bemerkung: 'Vielen Dank fuer Ihr Vertrauen!',
+      bemerkung: 'Vielen Dank für Ihr Vertrauen!',
       zahlungsbedingungen: 'Zahlbar innerhalb von 30 Tagen netto.',
     };
 
-    // 15 repraesentative Mock-Positionen - deckt den Realfall besser ab
+    // 15 repräsentative Mock-Positionen - deckt den Realfall besser ab
     // als die bisherigen 2 Zeilen und macht Tabellen-Overlap sofort sichtbar.
     const mockPositionen = [
       { beschreibung: 'Webdesign und Entwicklung', menge: '20', einzelpreis: '85.00 CHF', gesamtpreis: "1'700.00 CHF" },
@@ -1506,7 +1506,7 @@ export default function ModernTemplateEditor({
       { beschreibung: 'Support (Stunden)', menge: '8', einzelpreis: '110.00 CHF', gesamtpreis: '880.00 CHF' },
       { beschreibung: 'Beratung Strategie', menge: '3', einzelpreis: '180.00 CHF', gesamtpreis: '540.00 CHF' },
       { beschreibung: 'Grafikdesign Logo', menge: '1', einzelpreis: '450.00 CHF', gesamtpreis: '450.00 CHF' },
-      { beschreibung: 'Hosting (Jahresgebuehr)', menge: '1', einzelpreis: '240.00 CHF', gesamtpreis: '240.00 CHF' },
+      { beschreibung: 'Hosting (Jahresgebühr)', menge: '1', einzelpreis: '240.00 CHF', gesamtpreis: '240.00 CHF' },
       { beschreibung: 'Domain-Registrierung', menge: '2', einzelpreis: '25.00 CHF', gesamtpreis: '50.00 CHF' },
       { beschreibung: 'E-Mail-Setup', menge: '4', einzelpreis: '45.00 CHF', gesamtpreis: '180.00 CHF' },
       { beschreibung: 'Schulung Mitarbeiter', menge: '2', einzelpreis: '320.00 CHF', gesamtpreis: '640.00 CHF' },
@@ -1709,7 +1709,7 @@ export default function ModernTemplateEditor({
 
         setElements(prev => [...prev, ...newElements]);
         selection.selectElement(newElements[0].id);
-        toast({ title: 'Tabelle eingefuegt', description: 'Sie koennen nun jede Spalte einzeln positionieren' });
+        toast({ title: 'Tabelle eingefügt', description: 'Sie können nun jede Spalte einzeln positionieren' });
       } else if (item.type === 'position-field') {
         addElement({
           id: `position-field-${Date.now()}`, type: 'placeholder', content: `{{${item.key}}}`,
@@ -1830,17 +1830,17 @@ export default function ModernTemplateEditor({
         </div>
 
         <div className="mb-4 p-3 bg-blue-50 rounded-lg text-xs text-blue-900">
-          Ziehen Sie Elemente auf das Canvas oder fuegen Sie neue hinzu
+          Ziehen Sie Elemente auf das Canvas oder fügen Sie neue hinzu
         </div>
 
         <div className="space-y-2 mb-6">
           <h4 className="text-sm font-semibold text-gray-700 mb-2">Werkzeuge</h4>
-          <p className="text-xs text-gray-500 mb-3">Ziehen oder klicken zum Hinzufuegen</p>
+          <p className="text-xs text-gray-500 mb-3">Ziehen oder klicken zum Hinzufügen</p>
 
-          <DraggableToolItem tool="text" icon={<Type className="w-4 h-4 mr-2" />} label="Text hinzufuegen" onClick={addTextElement} />
-          <DraggableToolItem tool="line" icon={<Minus className="w-4 h-4 mr-2" />} label="Linie hinzufuegen" onClick={addLineElement} />
-          <DraggableToolItem tool="rectangle" icon={<Square className="w-4 h-4 mr-2" />} label="Rechteck hinzufuegen" onClick={addRectangleElement} />
-          <DraggableToolItem tool="circle" icon={<Circle className="w-4 h-4 mr-2" />} label="Kreis hinzufuegen" onClick={addCircleElement} />
+          <DraggableToolItem tool="text" icon={<Type className="w-4 h-4 mr-2" />} label="Text hinzufügen" onClick={addTextElement} />
+          <DraggableToolItem tool="line" icon={<Minus className="w-4 h-4 mr-2" />} label="Linie hinzufügen" onClick={addLineElement} />
+          <DraggableToolItem tool="rectangle" icon={<Square className="w-4 h-4 mr-2" />} label="Rechteck hinzufügen" onClick={addRectangleElement} />
+          <DraggableToolItem tool="circle" icon={<Circle className="w-4 h-4 mr-2" />} label="Kreis hinzufügen" onClick={addCircleElement} />
 
           {selectedElement && (
             <Button onClick={() => duplicateElement(selectedElement.id)} className="w-full justify-start" variant="outline" size="sm">
@@ -1869,7 +1869,7 @@ export default function ModernTemplateEditor({
 
         <div>
           <h4 className="text-sm font-semibold text-gray-700 mb-2">Positionen</h4>
-          <p className="text-xs text-gray-500 mb-3">Fuer Rechnungspositionen</p>
+          <p className="text-xs text-gray-500 mb-3">Für Rechnungspositionen</p>
           {POSITION_PLACEHOLDERS.map(p => (
             <DraggableSidebarItem
               key={p.key}
@@ -1998,10 +1998,10 @@ export default function ModernTemplateEditor({
               {/* Table vertical grid lines */}
               {renderTableGridLines(elements)}
 
-              {/* v0.7.0: Ankerlinien fuer Zonen-Modell */}
+              {/* v0.7.0: Ankerlinien für Zonen-Modell */}
               <ZoneGuides elements={elements} canvasWidth={canvasConfig.width} />
 
-              {/* v0.7.0: Overlap-Warnung unten rechts wenn Elemente ueberlappen koennten */}
+              {/* v0.7.0: Overlap-Warnung unten rechts wenn Elemente überlappen könnten */}
               <PageBreakIndicator elements={elements} />
 
               {/* Elements */}
@@ -2094,7 +2094,7 @@ export default function ModernTemplateEditor({
         </div>
       </aside>
 
-      {/* v0.7.0: Migrations-Wizard fuer alte Templates ohne Zonen-Modell */}
+      {/* v0.7.0: Migrations-Wizard für alte Templates ohne Zonen-Modell */}
       <AlertDialog open={showMigrationWizard} onOpenChange={setShowMigrationWizard}>
         <AlertDialogContent className="max-w-lg">
           <AlertDialogHeader>
@@ -2103,7 +2103,7 @@ export default function ModernTemplateEditor({
               <div className="space-y-3 text-sm text-gray-600">
                 <p>
                   Wir haben das Rechnungs-Rendering verbessert: mehrseitige
-                  Rechnungen sind nun moeglich und Elemente wissen, ob sie im
+                  Rechnungen sind nun möglich und Elemente wissen, ob sie im
                   <strong> Kopf</strong>, <strong>Fliesstext</strong> oder
                   <strong> Fuss</strong> der Rechnung stehen.
                 </p>
@@ -2138,7 +2138,7 @@ export default function ModernTemplateEditor({
           </AlertDialogHeader>
           <AlertDialogFooter className="flex-col sm:flex-row gap-2">
             <AlertDialogCancel onClick={dismissMigrationLater} className="sm:mr-auto">
-              Spaeter erinnern
+              Später erinnern
             </AlertDialogCancel>
             <Button variant="outline" onClick={dismissMigrationManual}>
               Manuell zuordnen
@@ -2194,7 +2194,7 @@ function DraggableSidebarItem({
 
     const inserted = insertPlaceholderAtCursor(item.key);
     if (inserted) {
-      toast({ title: 'Platzhalter eingefuegt', description: `{{${item.key}}} wurde an Cursor-Position eingefuegt` });
+      toast({ title: 'Platzhalter eingefügt', description: `{{${item.key}}} wurde an Cursor-Position eingefügt` });
       return;
     }
 
@@ -2207,9 +2207,9 @@ function DraggableSidebarItem({
             el.id === selectedElementId ? { ...el, content: (el.content || '') + placeholder } : el,
           ),
         );
-        toast({ title: 'Platzhalter eingefuegt', description: `{{${item.key}}} wurde am Ende des Textes hinzugefuegt` });
+        toast({ title: 'Platzhalter eingefügt', description: `{{${item.key}}} wurde am Ende des Textes hinzugefügt` });
       } else {
-        toast({ title: 'Hinweis', description: 'Bitte waehlen Sie zuerst ein Text-Element aus', variant: 'default' });
+        toast({ title: 'Hinweis', description: 'Bitte wählen Sie zuerst ein Text-Element aus', variant: 'default' });
       }
     } else {
       toast({ title: 'Hinweis', description: 'Bitte doppelklicken Sie auf ein Text-Element und klicken Sie dann auf den Platzhalter', variant: 'default' });
@@ -2239,7 +2239,7 @@ function DraggableSidebarItem({
       onDragEnd={handleDragEnd}
       onClick={handleClick}
       className={`px-3 py-2 text-sm ${getBgColor()} border rounded mb-2 cursor-move flex items-center gap-2 transition-all hover:shadow-md`}
-      title="Ziehen zum Hinzufuegen auf Canvas oder klicken um in ausgewaehltes Text-Element einzufuegen"
+      title="Ziehen zum Hinzufügen auf Canvas oder klicken um in ausgewähltes Text-Element einzufügen"
     >
       <span className="text-xs font-mono">{getIcon()}</span>
       <span className="font-medium">{item.label}</span>
