@@ -79,7 +79,7 @@ const Hero = () => {
             onPause={() => setIsPlaying(false)}
           >
             <source src="https://filebrowser-beta.up.railway.app/api/public/dl/mBogFHN3?inline=true#t=0.001" type="video/mp4" />
-            Dein Browser unterstuetzt dieses Video nicht.
+            Dein Browser unterstützt dieses Video nicht.
           </video>
           {!isPlaying && (
             <button
